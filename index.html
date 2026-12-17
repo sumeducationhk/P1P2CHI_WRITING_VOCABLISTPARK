@@ -1,0 +1,3705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌈 彩虹王國字詞樂園｜記事篇・寫人篇・寫物篇</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans CNS", "Heiti TC", sans-serif;
+      background: #1DA1F2;
+      color: #1A103D;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mario-park {
+      --rb-red: #FF3355;
+      --rb-orange: #FF7B00;
+      --rb-yellow: #FFD900;
+      --rb-green: #00D26A;
+      --rb-cyan: #00C2FF;
+      --rb-blue: #3A66FF;
+      --rb-purple: #B83BFF;
+      --rb-pink: #FF4DB8;
+      --ink-dark: #1A103D;
+      --ink-mid: #31255A;
+      --surface-glow: rgba(255, 255, 255, 0.94);
+
+      min-height: 100vh;
+      padding: 14px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 24%),
+        radial-gradient(circle at 86% 14%, rgba(255, 245, 160, 0.55) 0%, rgba(255, 245, 160, 0) 28%),
+        linear-gradient(180deg, #27B2FF 0%, #6DD5FA 42%, #B9F3FF 76%, #7BE875 76%, #3CCB52 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Animated 3D Rainbow Outer Frame across the entire page */
+    .rainbow-outer-frame {
+      width: 100%;
+      max-width: 1220px;
+      border-radius: 34px;
+      padding: 13px;
+      background: linear-gradient(
+        125deg,
+        #FF2A5F, #FF7B00, #FFD600, #00D26A, #00C2FF, #5B5BFF, #C43BFF, #FF2A5F, #FF7B00
+      );
+      background-size: 320% 320%;
+      animation: rainbowFlow 9s linear infinite;
+      box-shadow:
+        0 14px 0 #8E1B77,
+        0 24px 48px rgba(15, 20, 60, 0.42),
+        inset 0 4px 10px rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes rainbowFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rainbow-inner-shell {
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45), transparent 55%),
+        linear-gradient(180deg, #4BC3FF 0%, #8CE2FF 54%, #D2F9FF 100%);
+      box-shadow:
+        inset 0 8px 20px rgba(255, 255, 255, 0.55),
+        inset 0 -8px 20px rgba(0, 88, 175, 0.18);
+      position: relative;
+      overflow: hidden;
+      padding: 16px 18px 24px;
+      min-height: calc(100vh - 54px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Corner golden star rivets */
+    .corner-rivet {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #FFF7B2, #FFD500 58%, #E58C00 100%);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 #A55800, 0 6px 10px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .corner-rivet.tl { top: 4px; left: 4px; }
+    .corner-rivet.tr { top: 4px; right: 4px; }
+    .corner-rivet.bl { bottom: 4px; left: 4px; }
+    .corner-rivet.br { bottom: 4px; right: 4px; }
+
+    /* Decorative Mario Sky World Layer */
+    .sky-scenery {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .mario-cloud {
+      position: absolute;
+      opacity: 0.92;
+      animation: cloudDrift 28s linear infinite;
+    }
+    .mario-cloud.c1 { top: 64px; left: -10%; width: 128px; animation-duration: 32s; }
+    .mario-cloud.c2 { top: 140px; left: 30%; width: 96px; animation-duration: 38s; animation-delay: -14s; }
+    .mario-cloud.c3 { top: 82px; left: 72%; width: 112px; animation-duration: 35s; animation-delay: -22s; }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-120px); }
+      100% { transform: translateX(1280px); }
+    }
+
+    .mario-hills {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      height: 120px;
+      opacity: 0.72;
+    }
+
+    .rainbow-ground-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      background: repeating-linear-gradient(
+        90deg,
+        #FF3355 0 44px,
+        #FF8800 44px 88px,
+        #FFD900 88px 132px,
+        #00D26A 132px 176px,
+        #00B8FF 176px 220px,
+        #7B4BFF 220px 264px
+      );
+      border-top: 4px solid #FFFFFF;
+      box-shadow: inset 0 5px 0 rgba(255,255,255,0.45), inset 0 -5px 0 rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    /* Foreground content above scenery */
+    .park-hud, .park-main {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* 7 Vivid 3D Rainbow Cell Color Classes */
+    .c-red {
+      background: linear-gradient(180deg, #FF6D87 0%, #FF2A55 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(130, 0, 28, 0.75);
+      box-shadow: 0 6px 0 #B50B32, 0 10px 18px rgba(181, 11, 50, 0.28), inset 0 3px 0 rgba(255,255,255,0.55);
+    }
+    .c-orange {
+      background: linear-gradient(180deg, #FFA742 0%, #FF6B00 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(145, 50, 0, 0.75);
+      box-shadow: 0 6px 0 #BA4600, 0 10px 18px rgba(186, 70, 0, 0.28), inset 0 3px 0 rgba(255,255,255,0.55);
+    }
+    .c-yellow {
+      background: linear-gradient(180deg, #FFF066 0%, #FFD000 100%);
+      color: #1A103D;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 0 #C78900, 0 10px 18px rgba(199, 137, 0, 0.28), inset 0 3px 0 rgba(255,255,255,0.75);
+    }
+    .c-green {
+      background: linear-gradient(180deg, #57EE8A 0%, #00BD56 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(0, 92, 38, 0.78);
+      box-shadow: 0 6px 0 #007E37, 0 10px 18px rgba(0, 126, 55, 0.28), inset 0 3px 0 rgba(255,255,255,0.55);
+    }
+    .c-cyan {
+      background: linear-gradient(180deg, #6CE4FF 0%, #00B4F0 100%);
+      color: #1A103D;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 0 #0075A8, 0 10px 18px rgba(0, 117, 168, 0.28), inset 0 3px 0 rgba(255,255,255,0.7);
+    }
+    .c-blue {
+      background: linear-gradient(180deg, #6596FF 0%, #2C5BFF 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(12, 34, 138, 0.78);
+      box-shadow: 0 6px 0 #1636B8, 0 10px 18px rgba(22, 54, 184, 0.28), inset 0 3px 0 rgba(255,255,255,0.55);
+    }
+    .c-purple {
+      background: linear-gradient(180deg, #D877FF 0%, #9E2CFF 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(76, 8, 145, 0.78);
+      box-shadow: 0 6px 0 #6C12BD, 0 10px 18px rgba(108, 18, 189, 0.28), inset 0 3px 0 rgba(255,255,255,0.55);
+    }
+    .c-rainbow {
+      background: linear-gradient(125deg, #FF3B6B 0%, #FF8A00 22%, #FFD900 44%, #00D26A 66%, #00B8FF 84%, #AE3BFF 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 3px rgba(20, 12, 55, 0.85);
+      box-shadow: 0 6px 0 #6E1C8F, 0 10px 20px rgba(90, 20, 120, 0.32), inset 0 3px 0 rgba(255,255,255,0.65);
+    }
+
+    /* 3D Interactive Toy Button Base */
+    .toy-btn {
+      appearance: none;
+      border: 3px solid #FFFFFF;
+      border-radius: 18px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+      user-select: none;
+      line-height: 1.25;
+    }
+    .toy-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .toy-btn:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .toy-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Top HUD Bar */
+    .park-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 22px;
+      border: 3px solid #FFFFFF;
+      background: linear-gradient(90deg, rgba(255,75,115,0.92), rgba(255,152,0,0.92), rgba(255,214,0,0.92), rgba(32,209,115,0.92), rgba(38,183,255,0.92), rgba(169,71,255,0.92));
+      box-shadow: 0 7px 0 #39217C, 0 12px 24px rgba(26, 16, 61, 0.25), inset 0 3px 0 rgba(255,255,255,0.6);
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: #1A103D;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 #0D0722;
+      gap: 4px;
+    }
+
+    .lang-opt {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      background: transparent;
+      color: #D8D2F8;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .lang-opt.active {
+      background: linear-gradient(180deg, #FFF16A 0%, #FFC700 100%);
+      color: #1A103D;
+      box-shadow: 0 3px 0 #B87D00, 0 0 12px rgba(255, 221, 0, 0.85);
+      transform: translateY(-1px);
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 16px;
+      border: 3px solid #FFFFFF;
+      font-weight: 900;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .coin-spin {
+      display: inline-block;
+      animation: coinFlip 2.8s linear infinite;
+    }
+    @keyframes coinFlip {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.25); }
+    }
+
+    /* Hero Banner on Home */
+    .hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 26px;
+      border: 4px solid #FFFFFF;
+      background: linear-gradient(135deg, #FF3F76 0%, #FF8B1F 26%, #FFE135 50%, #27D979 74%, #25B6FF 100%);
+      box-shadow: 0 9px 0 #4B1D7D, 0 16px 28px rgba(32, 16, 70, 0.28), inset 0 4px 0 rgba(255,255,255,0.65);
+    }
+
+    .hero-title-wrap {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(24px, 3.8vw, 38px);
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 1px;
+      text-shadow:
+        0 3px 0 #26115B,
+        0 5px 10px rgba(20, 8, 52, 0.45);
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      display: inline-block;
+      background: rgba(26, 16, 61, 0.78);
+      color: #FFF7D6;
+      padding: 6px 14px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .hero-mascot-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 0 #1C69A8;
+    }
+
+    .mascot-speech {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1A103D;
+      max-width: 230px;
+      line-height: 1.45;
+    }
+
+    /* World Islands Grid */
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 14px;
+    }
+
+    .world-island {
+      border-radius: 28px;
+      border: 4px solid #FFFFFF;
+      padding: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .world-island:hover {
+      transform: translateY(-4px);
+    }
+
+    .world-island.w-story {
+      background: linear-gradient(180deg, #FFE45E 0%, #FF9F2E 48%, #FF595E 100%);
+      box-shadow: 0 10px 0 #A82529, 0 18px 30px rgba(168, 37, 41, 0.28), inset 0 4px 0 rgba(255,255,255,0.75);
+    }
+    .world-island.w-people {
+      background: linear-gradient(180deg, #74F2CE 0%, #24C4FF 48%, #5D5BFF 100%);
+      box-shadow: 0 10px 0 #26259B, 0 18px 30px rgba(38, 37, 155, 0.28), inset 0 4px 0 rgba(255,255,255,0.75);
+    }
+    .world-island.w-things {
+      background: linear-gradient(180deg, #FF99E5 0%, #C65BFF 48%, #7742FF 100%);
+      box-shadow: 0 10px 0 #481D9E, 0 18px 30px rgba(72, 29, 158, 0.28), inset 0 4px 0 rgba(255,255,255,0.75);
+    }
+
+    .world-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #FFFFFF;
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: 0 5px 0 rgba(26, 16, 61, 0.22);
+    }
+
+    .world-badge-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: #1A103D;
+    }
+    .world-desc {
+      margin: 3px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #463A74;
+    }
+
+    .world-star-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      border: 2px solid #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .stage-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stage-tile-btn {
+      appearance: none;
+      border: 3px solid #FFFFFF;
+      border-radius: 20px;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease;
+    }
+    .stage-tile-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.06);
+    }
+    .stage-tile-btn:active {
+      transform: translateY(4px);
+    }
+
+    .stage-num-tag {
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(255,255,255,0.92);
+      color: #1A103D;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 2px solid rgba(26,16,61,0.16);
+      text-shadow: none;
+    }
+    .stage-icon-big {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .stage-name-txt {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .stage-sub-txt {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.94;
+    }
+    .stage-stars-row {
+      font-size: 16px;
+      letter-spacing: 2px;
+      background: rgba(26, 16, 61, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Stage Wrapper Card */
+    .stage-panel {
+      border-radius: 28px;
+      border: 4px solid #FFFFFF;
+      background:
+        linear-gradient(90deg, #FF2A5F, #FF8800, #FFD900, #00D26A, #00B8FF, #A93BFF) top / 100% 8px no-repeat,
+        linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(229,246,255,0.96) 100%);
+      box-shadow: 0 10px 0 #1B54A8, 0 18px 34px rgba(15, 25, 70, 0.28), inset 0 12px 18px rgba(255,255,255,0.65);
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: 3px solid #FFFFFF;
+    }
+
+    .stage-title-main {
+      margin: 0;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 900;
+    }
+    .stage-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      background: rgba(26, 16, 61, 0.82);
+      color: #FFE45E;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      border-radius: 18px;
+      border: 3px solid #FFFFFF;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      transition: transform 0.2s ease;
+    }
+    .feedback-pop {
+      animation: popScale 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popScale {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    /* STAGE 1: Rainbow Pipes */
+    .cloud-drop-zone {
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      background: linear-gradient(180deg, #54C8FF 0%, #A9E9FF 100%);
+      box-shadow: inset 0 -6px 0 rgba(0, 128, 195, 0.22), 0 6px 0 #1C78C0;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      min-height: 155px;
+    }
+
+    .word-brick {
+      border: 4px solid #FFFFFF;
+      border-radius: 24px;
+      padding: 14px 26px;
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 900;
+      cursor: grab;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+      animation: floatBob 2.4s ease-in-out infinite;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .word-brick.sucking {
+      transform: scale(0.18) translateY(80px) rotate(12deg);
+      opacity: 0;
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .speak-mini-btn {
+      appearance: none;
+      border: 2px solid #FFFFFF;
+      background: rgba(26, 16, 61, 0.85);
+      color: #FFE45E;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+      transition: transform 0.1s ease;
+    }
+    .speak-mini-btn:hover { transform: scale(1.1); }
+    .speak-mini-btn:active { transform: translateY(2px); }
+
+    .pipes-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .mario-pipe-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: inherit;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .mario-pipe-btn:hover { transform: translateY(-4px) scale(1.02); }
+    .mario-pipe-btn:active { transform: translateY(3px); }
+    .mario-pipe-btn.drag-over { transform: translateY(-6px) scale(1.05); filter: brightness(1.12); }
+    .mario-pipe-btn.shake { animation: gentleShake 0.42s ease; }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .pipe-lip {
+      width: 96%;
+      height: 32px;
+      border-radius: 14px;
+      border: 4px solid #FFFFFF;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.28), inset 0 6px 0 rgba(255,255,255,0.55);
+    }
+    .pipe-lip::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 7px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(15, 10, 40, 0.45);
+    }
+
+    .pipe-body {
+      width: 84%;
+      min-height: 112px;
+      margin-top: -4px;
+      border: 4px solid #FFFFFF;
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pipe-body::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      top: 0;
+      bottom: 0;
+      width: 14%;
+      background: rgba(255,255,255,0.28);
+      pointer-events: none;
+    }
+
+    .pipe-red .pipe-lip, .pipe-red .pipe-body { background: linear-gradient(90deg, #D9143B 0%, #FF5C7C 35%, #FF2A55 70%, #B00B2C 100%); color: #FFF; }
+    .pipe-yellow .pipe-lip, .pipe-yellow .pipe-body { background: linear-gradient(90deg, #DDA100 0%, #FFF176 35%, #FFD500 70%, #B87B00 100%); color: #1A103D; }
+    .pipe-green .pipe-lip, .pipe-green .pipe-body { background: linear-gradient(90deg, #009845 0%, #66F79A 35%, #00C85B 70%, #007533 100%); color: #FFF; }
+    .pipe-blue .pipe-lip, .pipe-blue .pipe-body { background: linear-gradient(90deg, #1E44D4 0%, #75A3FF 35%, #3462FF 70%, #16309E 100%); color: #FFF; }
+    .pipe-orange .pipe-lip, .pipe-orange .pipe-body { background: linear-gradient(90deg, #CF5200 0%, #FFAE52 35%, #FF7700 70%, #A63F00 100%); color: #FFF; }
+    .pipe-purple .pipe-lip, .pipe-purple .pipe-body { background: linear-gradient(90deg, #7416CC 0%, #E08BFF 35%, #A734FF 70%, #580FA1 100%); color: #FFF; }
+
+    .pipe-icon { font-size: 28px; position: relative; z-index: 1; }
+    .pipe-label { font-size: 18px; font-weight: 900; position: relative; z-index: 1; }
+    .pipe-count {
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(255,255,255,0.92);
+      color: #1A103D;
+      padding: 2px 9px;
+      border-radius: 999px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .coin-burst {
+      position: absolute;
+      top: -12px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFE45E;
+      text-shadow: 0 2px 0 #1A103D;
+      pointer-events: none;
+      animation: burstUp 0.75s ease-out forwards;
+      z-index: 10;
+    }
+    @keyframes burstUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.2); }
+    }
+
+    /* STAGE 2: 2.5D Question Block Jump Stage */
+    .sentence-prompt-box {
+      border-radius: 22px;
+      border: 4px solid #FFFFFF;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prompt-sentence-text {
+      font-size: clamp(20px, 2.8vw, 26px);
+      font-weight: 900;
+      line-height: 1.55;
+      flex: 1 1 280px;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 96px;
+      padding: 2px 14px;
+      margin: 0 4px;
+      border-radius: 14px;
+      border: 3px dashed #FFFFFF;
+      background: #FFD500;
+      color: #1A103D;
+      text-align: center;
+      box-shadow: 0 4px 0 #B87B00;
+      animation: pulseBlank 1.4s ease-in-out infinite;
+    }
+    .blank-slot.filled {
+      border-style: solid;
+      background: #00D26A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #007E37;
+      animation: popScale 0.35s ease;
+    }
+    @keyframes pulseBlank {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .jump-arena {
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      background: linear-gradient(180deg, #32A9FF 0%, #83DBFF 74%, #6FE66A 74%, #2DBE46 100%);
+      box-shadow: inset 0 6px 0 rgba(255,255,255,0.45), 0 8px 0 #1A6E2E;
+      padding: 22px 14px 108px;
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .blocks-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .q-block-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-block-btn {
+      appearance: none;
+      width: 100%;
+      max-width: 164px;
+      border: 4px solid #FFFFFF;
+      border-radius: 20px;
+      padding: 10px 8px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+    }
+    .q-block-btn:hover:not(:disabled) {
+      transform: translateY(-4px);
+    }
+    .q-block-btn.hit-bump {
+      animation: blockBump 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .q-block-btn.wrong-used {
+      opacity: 0.45;
+      filter: grayscale(0.55);
+      cursor: not-allowed;
+    }
+    .q-block-btn.correct-hit {
+      background: linear-gradient(180deg, #65F797 0%, #00C459 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 7px 0 #007E37, 0 0 24px rgba(0, 230, 118, 0.85) !important;
+    }
+
+    @keyframes blockBump {
+      0% { transform: translateY(0); }
+      45% { transform: translateY(-20px) scale(1.07); }
+      100% { transform: translateY(0); }
+    }
+
+    .q-mark-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #FFF370 0%, #FFB800 100%);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 #A55E00;
+      color: #7D3B00;
+      font-size: 26px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.75);
+    }
+    .q-word-txt {
+      font-size: clamp(16px, 2.2vw, 20px);
+      font-weight: 900;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .arena-floor-bricks {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: repeating-linear-gradient(
+        90deg,
+        #FF3355 0 36px, #FF8800 36px 72px, #FFD900 72px 108px, #00D26A 108px 144px, #00B8FF 144px 180px, #B83BFF 180px 216px
+      );
+      border-top: 3px solid #FFFFFF;
+    }
+
+    .jump-hero-actor {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      width: 68px;
+      height: 74px;
+      transform: translateX(-50%);
+      transition: left 0.22s ease-out, bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .jump-hero-actor.is-jumping {
+      bottom: 118px;
+    }
+
+    /* STAGE 3: Rainbow Road Builder & Sentence Workshop */
+    .phase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rainbow-road-stage {
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      background: linear-gradient(180deg, #1E1856 0%, #37288C 62%, #4B2BB8 100%);
+      box-shadow: 0 8px 0 #140D3A, inset 0 4px 16px rgba(255,255,255,0.22);
+      padding: 16px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .road-track-visual {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 3px solid #FFFFFF;
+      background: linear-gradient(90deg, #FF2A5F, #FF8800, #FFD900, #00D26A, #00B8FF, #A93BFF);
+      position: relative;
+      min-height: 84px;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.35);
+    }
+
+    .kart-actor {
+      position: relative;
+      z-index: 3;
+      transition: transform 0.95s cubic-bezier(0.25, 0.9, 0.35, 1.05);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .flagpole-goal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 32px;
+      background: rgba(255,255,255,0.92);
+      padding: 4px 10px;
+      border-radius: 14px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 #26115B;
+    }
+
+    .bridge-slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 20px;
+      border: 3px dashed rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.14);
+      min-height: 76px;
+    }
+
+    .slot-chip {
+      min-width: 82px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      border: 3px solid #FFFFFF;
+      font-size: 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .slot-chip.empty {
+      background: rgba(255,255,255,0.2);
+      color: #FFE45E;
+      border-style: dashed;
+      cursor: default;
+    }
+
+    .tile-pool-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .formula-slot-card {
+      border-radius: 22px;
+      border: 3px solid #FFFFFF;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .formula-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-chip-btn {
+      appearance: none;
+      border: 2px solid #FFFFFF;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      background: rgba(255,255,255,0.92);
+      color: #1A103D;
+      box-shadow: 0 3px 0 rgba(26,16,61,0.28);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .mini-chip-btn:hover { transform: translateY(-2px); }
+    .mini-chip-btn.selected {
+      background: #1A103D;
+      color: #FFE45E;
+      box-shadow: 0 3px 0 #000000;
+    }
+
+    .writer-textarea {
+      width: 100%;
+      min-height: 82px;
+      border-radius: 18px;
+      border: 4px solid #3A66FF;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      color: #1A103D;
+      background: #FFFFFF;
+      resize: vertical;
+      outline: none;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .writer-textarea:focus {
+      border-color: #FF2A5F;
+    }
+
+    /* STAGE 4: 5x5 16-Tile Monopoly Rainbow 3D Board + True 3D Dice */
+    .monopoly-board-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(5, minmax(78px, auto));
+      gap: 8px;
+      padding: 12px;
+      border-radius: 26px;
+      border: 4px solid #FFFFFF;
+      background: linear-gradient(135deg, #26145E 0%, #3E2699 50%, #241963 100%);
+      box-shadow: 0 10px 0 #120933, inset 0 4px 14px rgba(255,255,255,0.25);
+    }
+
+    .board-tile {
+      border-radius: 16px;
+      border: 3px solid #FFFFFF;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+      position: relative;
+      min-height: 78px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .board-tile.is-current {
+      transform: scale(1.06);
+      z-index: 4;
+      outline: 4px solid #FFE45E;
+      box-shadow: 0 0 22px rgba(255, 228, 94, 0.95), 0 6px 0 #8F5200 !important;
+    }
+    .tile-num {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 12px;
+      font-weight: 900;
+      opacity: 0.88;
+    }
+    .tile-emoji {
+      font-size: 22px;
+      line-height: 1.1;
+    }
+    .tile-label {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .board-pawn {
+      position: absolute;
+      top: -12px;
+      right: -4px;
+      width: 38px;
+      height: 42px;
+      z-index: 8;
+      filter: drop-shadow(0 4px 4px rgba(0,0,0,0.45));
+      animation: pawnHop 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes pawnHop {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-6px); }
+    }
+
+    .board-center-arena {
+      grid-column: 2 / 5;
+      grid-row: 2 / 5;
+      border-radius: 22px;
+      border: 4px solid #FFFFFF;
+      background: linear-gradient(160deg, #52C5FF 0%, #B4EEFF 52%, #FFF3B0 100%);
+      box-shadow: inset 0 4px 12px rgba(255,255,255,0.75), 0 6px 0 rgba(0,0,0,0.28);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    /* CSS 3D 6-Face Dice */
+    .dice-scene {
+      width: 74px;
+      height: 74px;
+      perspective: 360px;
+      margin: 4px auto;
+    }
+    .dice-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1.2, 0.36, 1);
+      transform: rotateX(-20deg) rotateY(28deg);
+    }
+    .dice-face {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border-radius: 16px;
+      border: 3px solid #FFFFFF;
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFEFA6 100%);
+      box-shadow: inset 0 0 12px rgba(255, 168, 0, 0.35);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 10px;
+      place-items: center;
+      backface-visibility: visible;
+    }
+    .dice-face.f1 { transform: rotateY(0deg) translateZ(37px); }
+    .dice-face.f2 { transform: rotateY(90deg) translateZ(37px); }
+    .dice-face.f3 { transform: rotateY(180deg) translateZ(37px); }
+    .dice-face.f4 { transform: rotateY(-90deg) translateZ(37px); }
+    .dice-face.f5 { transform: rotateX(90deg) translateZ(37px); }
+    .dice-face.f6 { transform: rotateX(-90deg) translateZ(37px); }
+
+    .pip {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: inset 0 2px 3px rgba(0,0,0,0.3);
+    }
+    .pip.red { background: #FF2A55; width: 16px; height: 16px; }
+    .pip.blue { background: #2C5BFF; }
+    .pip.green { background: #00BD56; }
+    .pip.purple { background: #9E2CFF; }
+    .pip.orange { background: #FF6B00; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 10, 48, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      border: 5px solid #FFFFFF;
+      background:
+        linear-gradient(90deg, #FF2A5F, #FF8800, #FFD900, #00D26A, #00B8FF, #A93BFF) top / 100% 9px no-repeat,
+        linear-gradient(180deg, #FFFDF5 0%, #E2F6FF 100%);
+      box-shadow: 0 12px 0 #341D80, 0 24px 50px rgba(0,0,0,0.48), inset 0 14px 20px rgba(255,255,255,0.75);
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      animation: popScale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 3px dashed #B9E1FF;
+    }
+
+    .vocab-section-box {
+      border-radius: 20px;
+      border: 3px solid #FFFFFF;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vocab-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .vocab-chip {
+      appearance: none;
+      border: 2px solid #FFFFFF;
+      border-radius: 12px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+    .vocab-chip:hover { transform: translateY(-2px); }
+
+    .sentence-row-card {
+      border-radius: 16px;
+      border: 3px solid #FFFFFF;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    /* Fireworks Particles */
+    .firework-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: sparkFly 1.15s ease-out forwards;
+    }
+    @keyframes sparkFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 960px) {
+      .worlds-grid {
+        grid-template-columns: 1fr;
+      }
+      .pipes-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .mario-park {
+        padding: 6px;
+      }
+      .rainbow-outer-frame {
+        padding: 8px;
+        border-radius: 24px;
+      }
+      .rainbow-inner-shell {
+        padding: 12px 10px 20px;
+        border-radius: 18px;
+      }
+      .park-hud {
+        padding: 8px 10px;
+      }
+      .toy-btn {
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+      .blocks-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .jump-arena {
+        padding-bottom: 112px;
+        min-height: 360px;
+      }
+      .monopoly-board-grid {
+        gap: 5px;
+        padding: 7px;
+      }
+      .board-tile {
+        min-height: 62px;
+        padding: 4px 2px;
+        border-radius: 12px;
+      }
+      .tile-emoji { font-size: 17px; }
+      .tile-label { font-size: 12px; }
+      .board-center-arena {
+        padding: 8px;
+        gap: 6px;
+      }
+      .board-pawn {
+        width: 28px;
+        height: 31px;
+        top: -10px;
+        right: -2px;
+      }
+      .board-pawn svg {
+        width: 28px;
+        height: 31px;
+      }
+      #s4-roll-btn {
+        font-size: 13px !important;
+        padding: 8px 10px !important;
+        white-space: nowrap;
+      }
+      .dice-scene {
+        width: 54px;
+        height: 54px;
+      }
+      .dice-face {
+        width: 54px;
+        height: 54px;
+        padding: 7px;
+      }
+      .dice-face.f1 { transform: rotateY(0deg) translateZ(27px); }
+      .dice-face.f2 { transform: rotateY(90deg) translateZ(27px); }
+      .dice-face.f3 { transform: rotateY(180deg) translateZ(27px); }
+      .dice-face.f4 { transform: rotateY(-90deg) translateZ(27px); }
+      .dice-face.f5 { transform: rotateX(90deg) translateZ(27px); }
+      .dice-face.f6 { transform: rotateX(-90deg) translateZ(27px); }
+      .pip { width: 9px; height: 9px; }
+      .pip.red { width: 12px; height: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mario-park">
+    <div class="rainbow-outer-frame">
+      <span class="corner-rivet tl">⭐</span>
+      <span class="corner-rivet tr">⭐</span>
+      <span class="corner-rivet bl">⭐</span>
+      <span class="corner-rivet br">⭐</span>
+
+      <div class="rainbow-inner-shell">
+        <!-- Decorative 3D Mario Sky & Hills -->
+        <div class="sky-scenery" aria-hidden="true">
+          <svg class="mario-cloud c1" viewBox="0 0 160 88">
+            <g fill="#FFFFFF" stroke="#B6E4FF" stroke-width="4">
+              <circle cx="48" cy="52" r="24"/>
+              <circle cx="80" cy="36" r="30"/>
+              <circle cx="114" cy="52" r="24"/>
+              <rect x="46" y="48" width="68" height="28" rx="14" stroke="none"/>
+            </g>
+            <ellipse cx="70" cy="48" rx="3.5" ry="6.5" fill="#1A103D"/>
+            <ellipse cx="90" cy="48" rx="3.5" ry="6.5" fill="#1A103D"/>
+            <circle cx="69" cy="45.5" r="1.5" fill="#FFF"/>
+            <circle cx="89" cy="45.5" r="1.5" fill="#FFF"/>
+          </svg>
+          <svg class="mario-cloud c2" viewBox="0 0 160 88">
+            <g fill="#FFFFFF" stroke="#B6E4FF" stroke-width="4">
+              <circle cx="48" cy="52" r="24"/>
+              <circle cx="80" cy="36" r="30"/>
+              <circle cx="114" cy="52" r="24"/>
+              <rect x="46" y="48" width="68" height="28" rx="14" stroke="none"/>
+            </g>
+            <ellipse cx="70" cy="48" rx="3.5" ry="6.5" fill="#1A103D"/>
+            <ellipse cx="90" cy="48" rx="3.5" ry="6.5" fill="#1A103D"/>
+          </svg>
+          <svg class="mario-cloud c3" viewBox="0 0 160 88">
+            <g fill="#FFFFFF" stroke="#B6E4FF" stroke-width="4">
+              <circle cx="48" cy="52" r="24"/>
+              <circle cx="80" cy="36" r="30"/>
+              <circle cx="114" cy="52" r="24"/>
+              <rect x="46" y="48" width="68" height="28" rx="14" stroke="none"/>
+            </g>
+            <ellipse cx="70" cy="48" rx="3.5" ry="6.5" fill="#1A103D"/>
+            <ellipse cx="90" cy="48" rx="3.5" ry="6.5" fill="#1A103D"/>
+          </svg>
+
+          <svg class="mario-hills" viewBox="0 0 1200 140" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="hillG1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#69F0AE"/>
+                <stop offset="100%" stop-color="#00B248"/>
+              </linearGradient>
+              <linearGradient id="hillG2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFD740"/>
+                <stop offset="100%" stop-color="#FF9100"/>
+              </linearGradient>
+              <linearGradient id="hillG3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EA80FC"/>
+                <stop offset="100%" stop-color="#AA00FF"/>
+              </linearGradient>
+            </defs>
+            <path d="M-20,140 Q90,10 210,140 Z" fill="url(#hillG1)" stroke="#FFF" stroke-width="4"/>
+            <ellipse cx="82" cy="96" rx="4" ry="8" fill="#1A103D"/>
+            <ellipse cx="106" cy="96" rx="4" ry="8" fill="#1A103D"/>
+            <path d="M240,140 Q390,30 540,140 Z" fill="url(#hillG2)" stroke="#FFF" stroke-width="4"/>
+            <ellipse cx="378" cy="104" rx="4" ry="8" fill="#1A103D"/>
+            <ellipse cx="404" cy="104" rx="4" ry="8" fill="#1A103D"/>
+            <path d="M740,140 Q890,20 1050,140 Z" fill="url(#hillG3)" stroke="#FFF" stroke-width="4"/>
+            <ellipse cx="882" cy="98" rx="4" ry="8" fill="#1A103D"/>
+            <ellipse cx="908" cy="98" rx="4" ry="8" fill="#1A103D"/>
+            <path d="M980,140 Q1100,45 1230,140 Z" fill="url(#hillG1)" stroke="#FFF" stroke-width="4"/>
+          </svg>
+        </div>
+
+        <header id="park-hud" class="park-hud"></header>
+        <main id="park-main" class="park-main"></main>
+
+        <div class="rainbow-ground-strip" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="firework-layer" class="firework-layer" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+       * 1. COMPLETE BOOKLET DATABASE (100% Traditional Chinese from Booklet)
+       *    Scope: 記事篇 (story), 寫人篇 (people), 寫物篇 (things)
+       * ========================================================================= */
+      const RAINBOW_CLASSES = ["c-red", "c-orange", "c-yellow", "c-green", "c-cyan", "c-blue", "c-purple"];
+
+      const STAGE_META = [
+        { num: 1, icon: "🌈", name: "彩虹水管分類", sub: "認詞與歸類", color: "c-red" },
+        { num: 2, icon: "❓", name: "問號金磚跳頂", sub: "語境填空搭配", color: "c-yellow" },
+        { num: 3, icon: "🏎️", name: "彩虹大道造句車", sub: "排句與造句工坊", color: "c-green" },
+        { num: 4, icon: "🎲", name: "樂園大富翁闖關", sub: "擲骰綜合大冒險", color: "c-purple" }
+      ];
+
+      const BOOKLET_DATA = {
+        story: {
+          id: "story",
+          title: "☀️ 記事篇",
+          parkName: "陽光記事王國",
+          desc: "時間・人物・地點・事件｜四素記敘打好基礎",
+          cardClass: "w-story",
+          categories: [
+            {
+              key: "time",
+              name: "時間",
+              icon: "⏰",
+              pipeClass: "pipe-red",
+              chipClass: "c-red",
+              groups: [
+                {
+                  sub: "時間詞語",
+                  words: ["早上", "下午", "晚上", "白天", "昨天", "今天", "明天", "以前", "現在", "每天", "星期六", "星期天", "上課的時候", "課間休息的時候", "放假的時候", "放學後", "晚飯後", "睡覺前", "中秋節", "重陽節"]
+                }
+              ],
+              stage1Pool: ["早上", "下午", "晚上", "昨天", "今天", "明天", "星期六", "星期天", "上課的時候", "課間休息的時候", "放學後", "睡覺前"]
+            },
+            {
+              key: "person",
+              name: "人物",
+              icon: "👤",
+              pipeClass: "pipe-yellow",
+              chipClass: "c-yellow",
+              groups: [
+                { sub: "家人", words: ["爸爸", "媽媽", "哥哥", "姐姐", "弟弟", "妹妹", "爺爺", "奶奶", "外公", "外婆", "叔叔", "舅舅", "兒子", "女兒", "孫子"] },
+                { sub: "學校人物", words: ["校長", "老師", "校工", "同學", "小學生", "鄰座", "班長", "風紀"] },
+                { sub: "其他人物", words: ["醫生", "病人", "農夫", "鄰居", "朋友", "孩子", "失主", "新娘", "人類", "客人", "旅客", "祖先", "壞人"] }
+              ],
+              stage1Pool: ["爸爸", "媽媽", "弟弟", "外婆", "校長", "老師", "同學", "班長", "風紀", "醫生", "農夫", "鄰居"]
+            },
+            {
+              key: "place",
+              name: "地點",
+              icon: "📍",
+              pipeClass: "pipe-green",
+              chipClass: "c-green",
+              groups: [
+                { sub: "學校", words: ["學校", "校園", "操場", "禮堂", "教室", "音樂室"] },
+                { sub: "社區", words: ["超級市場", "運動場", "酒樓"] },
+                { sub: "其他地點", words: ["森林", "郊外", "郊野", "遊樂場", "觀景台", "家樂徑", "健身徑", "自然教育徑", "遊客中心"] }
+              ],
+              stage1Pool: ["學校", "校園", "操場", "禮堂", "教室", "音樂室", "超級市場", "運動場", "酒樓", "遊樂場", "觀景台", "自然教育徑"]
+            },
+            {
+              key: "event",
+              name: "事件",
+              icon: "🎯",
+              pipeClass: "pipe-blue",
+              chipClass: "c-blue",
+              groups: [
+                { sub: "家裏", words: ["刷牙", "洗臉", "洗澡", "起牀", "穿衣裳", "穿褲子", "穿襪子", "繫鞋帶", "不吵鬧", "不哭", "照顧弟妹", "做蛋糕", "吃晚飯", "收拾書包"] },
+                { sub: "學校", words: ["上學", "讀書", "寫字", "識字", "數數", "唱歌", "看圖書", "講故事", "聽故事", "唸課文", "畫圖畫", "考試", "測驗", "默寫", "認識新朋友"] },
+                { sub: "戶外", words: ["旅行", "旅遊", "野餐", "燒烤", "遠足", "登高", "玩耍", "拍照", "放風箏", "做早操", "去圖書館"] },
+                { sub: "其他", words: ["探望", "發明", "談天說地", "拜年"] }
+              ],
+              stage1Pool: ["刷牙", "起牀", "繫鞋帶", "做蛋糕", "收拾書包", "寫字", "講故事", "畫圖畫", "野餐", "遠足", "放風箏", "做早操"]
+            }
+          ],
+          sentences: [
+            "今天早上，我們在操場上做早操。",
+            "爸爸答應星期天帶我和弟弟到海洋公園去。",
+            "睡覺前，媽媽在牀邊給我講了一個有趣的故事。",
+            "上課的時候，我們都留心聽王老師講課，有不明白的地方便舉手發問。",
+            "中秋節的晚上，我們一家到公園賞月，我和妹妹玩燈籠、吃月餅，開心極了。",
+            "弟弟不小心跌倒了，立刻哇哇大哭。",
+            "媽媽和我親手做了一個蛋糕，送給爸爸作為生日禮物。",
+            "老師吩咐班長在課間休息的時候維持班中的秩序。",
+            "媽媽正在預備一頓豐富的晚餐招待客人。",
+            "農夫每天辛勤地耕作，不怕日曬雨淋。",
+            "早上，我們在禮堂裏聽老師講故事。",
+            "校園種植了很多花草樹木，環境十分優美。",
+            "爸爸每個週末都會帶我們到郊外走走，呼吸新鮮的空氣。",
+            "上星期天，我們一家人到自然教育徑遠足，認識了不同種類的植物和昆蟲。",
+            "弟弟長大了，學會自己穿衣裳，還會自己繫鞋帶。",
+            "上課時，老師請同學先看圖書，然後向組員講故事。",
+            "爸爸建議週末一家人去郊外野餐和放風箏，我和弟弟都十分興奮。",
+            "外婆生病了，媽媽帶我到醫院去探望她。",
+            "我收拾好房間裏的玩具後，便專心做功課。"
+          ],
+          stage2Questions: [
+            { before: "", after: "，我們在操場上做早操。", answer: "今天早上", options: ["今天早上", "操場", "音樂室", "農夫"], hint: "這裏需要填一個代表「時間」的詞語！" },
+            { before: "睡覺前，媽媽在牀邊給我", after: "了一個有趣的故事。", answer: "講", options: ["講", "刷牙", "遠足", "操場"], hint: "睡前媽媽會用嘴巴說故事給我們聽。" },
+            { before: "早上，我們在", after: "裏聽老師講故事。", answer: "禮堂", options: ["禮堂", "早上", "弟弟", "做蛋糕"], hint: "這裏需要填一個學校的「地點」喔！" },
+            { before: "老師吩咐", after: "在課間休息的時候維持班中的秩序。", answer: "班長", options: ["班長", "酒樓", "睡覺前", "放風箏"], hint: "誰在班裏幫老師照顧秩序呢？" },
+            { before: "上星期天，我們一家人到自然教育徑", after: "，認識了植物和昆蟲。", answer: "遠足", options: ["遠足", "刷牙", "默寫", "禮堂"], hint: "去自然教育徑走路郊遊叫作甚麼？" },
+            { before: "弟弟長大了，學會自己穿衣裳，還會自己", after: "。", answer: "繫鞋帶", options: ["繫鞋帶", "吃晚飯", "做早操", "測驗"], hint: "穿好鞋後要做什麼動作呢？" },
+            { before: "外婆生病了，媽媽帶我到醫院去", after: "她。", answer: "探望", options: ["探望", "發明", "拜年", "野餐"], hint: "去看看生病的親人叫作什麼？" },
+            { before: "爸爸建議週末一家人去郊外野餐和", after: "。", answer: "放風箏", options: ["放風箏", "洗澡", "上課的時候", "超級市場"], hint: "在空曠的郊外迎風玩什麼？" },
+            { before: "媽媽正在預備一頓豐富的晚餐招待", after: "。", answer: "客人", options: ["客人", "壞人", "失主", "操場"], hint: "來家裏作客的人叫什麼？" },
+            { before: "上課的時候，我們都留心聽", after: "講課，有不明白便發問。", answer: "老師", options: ["老師", "旅客", "醫生", "郊外"], hint: "在課堂上教導我們的人是誰？" }
+          ],
+          stage3Reorders: [
+            { parts: ["今天早上，", "我們", "在操場上", "做早操。"], full: "今天早上，我們在操場上做早操。" },
+            { parts: ["睡覺前，", "媽媽在牀邊", "給我講了", "一個有趣的故事。"], full: "睡覺前，媽媽在牀邊給我講了一個有趣的故事。" },
+            { parts: ["早上，", "我們在禮堂裏", "聽老師", "講故事。"], full: "早上，我們在禮堂裏聽老師講故事。" },
+            { parts: ["爸爸答應", "星期天帶我和弟弟", "到海洋公園去。"], full: "爸爸答應星期天帶我和弟弟到海洋公園去。" },
+            { parts: ["我收拾好", "房間裏的玩具後，", "便專心做功課。"], full: "我收拾好房間裏的玩具後，便專心做功課。" }
+          ],
+          formula: {
+            label: "記事四素公式：⏰ 時間 ＋ 👤 人物 ＋ 📍 地點 ＋ 🎯 事件",
+            slots: [
+              { title: "⏰ 時間", color: "c-red", choices: ["今天早上", "星期天", "放學後", "睡覺前", "上課的時候", "放假的時候"] },
+              { title: "👤 人物", color: "c-yellow", choices: ["我和弟弟", "爸爸和媽媽", "我們和老師", "班長和同學", "我和外婆"] },
+              { title: "📍 地點", color: "c-green", choices: ["在操場上", "在禮堂裏", "在教室裏", "到郊外", "在遊樂場", "到自然教育徑"] },
+              { title: "🎯 事件", color: "c-blue", choices: ["做早操。", "聽故事。", "去野餐和放風箏。", "一起畫圖畫。", "遠足，認識植物和昆蟲。", "開心地玩耍。"] }
+            ],
+            assemble: (vals) => `${vals[0]}，${vals[1]}${vals[2]}${vals[3]}`
+          },
+          monopolyPool: {
+            classify: [
+              { q: "「自然教育徑」屬於哪一類詞語？", opts: ["時間", "人物", "地點", "事件"], ans: "地點" },
+              { q: "「課間休息的時候」屬於哪一類詞語？", opts: ["時間", "人物", "地點", "事件"], ans: "時間" },
+              { q: "「風紀」屬於哪一類詞語？", opts: ["時間", "人物", "地點", "事件"], ans: "人物" },
+              { q: "「收拾書包」屬於哪一類詞語？", opts: ["時間", "人物", "地點", "事件"], ans: "事件" }
+            ],
+            collocation: [
+              { q: "填上最適當的詞語：「農夫每天辛勤地耕作，不怕（　）。」", opts: ["日曬雨淋", "哇哇大哭", "談天說地", "上課的時候"], ans: "日曬雨淋" },
+              { q: "填上最適當的詞語：「校園種植了很多花草樹木，環境十分（　）。」", opts: ["優美", "操場", "鄰座", "測驗"], ans: "優美" },
+              { q: "填上最適當的詞語：「我和妹妹在公園（　），開心極了。」", opts: ["玩燈籠", "繫鞋帶", "吃晚飯", "收拾書包"], ans: "玩燈籠" }
+            ],
+            oddOneOut: [
+              { q: "🔥 找出「不是同一類」的詞語：", opts: ["操場", "禮堂", "教室", "昨天"], ans: "昨天", tip: "操場、禮堂、教室都是「地點」，昨天是「時間」！" },
+              { q: "🔥 找出「不是同一類」的詞語：", opts: ["校長", "老師", "同學", "野餐"], ans: "野餐", tip: "校長、老師、同學都是「人物」，野餐是「事件」！"}
+            ],
+            makeWords: ["遠足", "禮堂", "操場", "放風箏", "講故事", "做蛋糕"],
+            wordBank: ["今天早上，", "星期天，", "我和弟弟", "媽媽和妹妹", "在操場上", "到郊外", "開心地放風箏。", "一起做早操。", "聽老師講故事。"]
+          }
+        },
+
+        people: {
+          id: "people",
+          title: "🏰 寫人篇",
+          parkName: "奇趣寫人城堡",
+          desc: "外貌・動作・心理性格・說話神態｜寫活人物好幫手",
+          cardClass: "w-people",
+          categories: [
+            {
+              key: "appearance",
+              name: "外貌",
+              icon: "👀",
+              pipeClass: "pipe-orange",
+              chipClass: "c-orange",
+              groups: [
+                { sub: "個子", words: ["高", "矮", "胖", "瘦", "胖乎乎"] },
+                { sub: "頭髮", words: ["長", "短", "黑黑", "烏黑", "整整齊齊"] },
+                { sub: "面型", words: ["圓", "尖", "圓乎乎", "瘦削"] },
+                { sub: "眼睛", words: ["大", "小", "明亮", "好看", "漂亮", "烏黑", "亮晶晶"] },
+                { sub: "鼻子", words: ["大", "小", "挺直", "扁扁"] },
+                { sub: "嘴巴", words: ["大", "小", "薄薄", "厚厚"] }
+              ],
+              stage1Pool: ["胖乎乎", "烏黑", "整整齊齊", "圓乎乎", "瘦削", "明亮", "亮晶晶", "挺直", "扁扁", "薄薄", "厚厚", "高"]
+            },
+            {
+              key: "hand",
+              name: "手部動作",
+              icon: "✋",
+              pipeClass: "pipe-red",
+              chipClass: "c-red",
+              groups: [
+                { sub: "手部動作", words: ["寫", "畫", "貼", "穿", "做", "塗", "拿", "伸", "砍", "架", "放", "指", "拍", "拾", "打", "找", "抓", "摸", "提", "摘", "捉", "撿", "撞", "擠", "按", "換", "掛", "擺", "搖", "扔", "抱", "搬", "擦", "掃"] }
+              ],
+              stage1Pool: ["寫", "畫", "貼", "拍", "拾", "抓", "摸", "提", "摘", "抱", "搬", "掃"]
+            },
+            {
+              key: "footmouth",
+              name: "足口動作",
+              icon: "🦶",
+              pipeClass: "pipe-green",
+              chipClass: "c-green",
+              groups: [
+                { sub: "足部動作", words: ["跳", "跑", "跌", "踢", "踩", "追", "走", "逃走", "走路", "行走", "散步", "跑步", "跳高", "跌倒", "站立"] },
+                { sub: "口部動作", words: ["吃", "唱", "叫", "吹", "講", "說", "問", "答", "告訴", "介紹", "宣佈", "發言"] },
+                { sub: "其他動作", words: ["聞", "聽", "住", "睡", "買", "數", "玩", "遊玩", "游泳", "點頭"] }
+              ],
+              stage1Pool: ["跳", "跑", "踢", "踩", "散步", "逃走", "唱", "叫", "吹", "宣佈", "發言", "告訴"]
+            },
+            {
+              key: "feeling",
+              name: "心理與神態",
+              icon: "💖",
+              pipeClass: "pipe-purple",
+              chipClass: "c-purple",
+              groups: [
+                { sub: "心理", words: ["高興", "快樂", "舒暢", "寫意", "難受", "興奮", "緊張", "失望", "害怕", "笑呵呵", "樂滋滋"] },
+                { sub: "性格", words: ["好", "勇敢", "開朗", "活潑", "好動", "頑皮", "熱情", "聰明", "認真", "辛勤", "善良", "幫助別人", "體諒別人"] },
+                { sub: "說話神態", words: ["搖頭", "點頭", "滿意", "神氣", "擔心", "鄭重", "激動", "慌張", "熱情", "高興", "開心", "快樂", "認真", "感激", "驚奇", "笑瞇瞇", "難為情", "自言自語", "歡歡喜喜", "吞吞吐吐", "一口氣"] }
+              ],
+              stage1Pool: ["高興", "興奮", "緊張", "失望", "害怕", "勇敢", "開朗", "活潑", "善良", "笑瞇瞇", "吞吞吐吐", "難為情"]
+            }
+          ],
+          sentences: [
+            "他雖然矮小肥胖，但是身手很敏捷。",
+            "妹妹擁有一雙明亮的大眼睛，十分討人喜愛。",
+            "這個小娃娃的臉圓乎乎的，像一個紅蘋果。",
+            "張老師有一把長長的、烏黑的頭髮，讓她的皮膚顯得格外雪白。",
+            "賊人個子很高，面型瘦削，臉上有一雙小小的眼睛。",
+            "我幫老師拾起掉在地上的作業。",
+            "妹妹指着櫥窗裏的小狗，嚷着要把它帶回家。",
+            "弟弟整天跑跑跳跳，難怪經常跌倒了。",
+            "今天老師向我們介紹一位剛轉校來的新同學。",
+            "媽媽帶我到遊樂場玩了一會兒，便到市場去買菜。",
+            "聽到老師宣佈自己得獎那一刻，我興奮得跳起來。",
+            "我有一個活潑、開朗的小妹妹。",
+            "子健性格善良，樂於幫助別人，大家都很喜歡他。",
+            "媽媽笑瞇瞇地對我說：「現在你長大了，這件衣服當然不合穿了。」",
+            "文樂說話吞吞吐吐，好像隱瞞了甚麼事情似的。"
+          ],
+          stage2Questions: [
+            { before: "妹妹擁有一雙", after: "的大眼睛，十分討人喜愛。", answer: "明亮", options: ["明亮", "扁扁", "瘦削", "厚厚"], hint: "形容眼睛發亮好看要用哪個詞？" },
+            { before: "這個小娃娃的臉", after: "的，像一個紅蘋果。", answer: "圓乎乎", options: ["圓乎乎", "瘦削", "整整齊齊", "吞吞吐吐"], hint: "像紅蘋果一樣圓圓滾滾的樣子！" },
+            { before: "張老師有一把長長的、", after: "的頭髮，讓皮膚顯得格外雪白。", answer: "烏黑", options: ["烏黑", "薄薄", "扁扁", "緊張"], hint: "形容頭髮又黑又亮！" },
+            { before: "我幫老師", after: "掉在地上的作業。", answer: "拾起", options: ["拾起", "逃走", "宣佈", "點頭"], hint: "從地上用「手」拿起來的動作！" },
+            { before: "妹妹", after: "櫥窗裏的小狗，嚷着要把它帶回家。", answer: "指着", options: ["指着", "跌倒", "游泳", "自言自語"], hint: "用手指向小狗喔！" },
+            { before: "聽到老師", after: "自己得獎那一刻，我興奮得跳起來。", answer: "宣佈", options: ["宣佈", "收拾", "擦", "搬"], hint: "老師用口公開說出好消息！" },
+            { before: "子健性格", after: "，樂於幫助別人，大家都很喜歡他。", answer: "善良", options: ["善良", "頑皮", "慌張", "瘦削"], hint: "樂於助人是哪一種好性格？" },
+            { before: "媽媽", after: "地對我說：「現在你長大了，這件衣服不合穿了。」", answer: "笑瞇瞇", options: ["笑瞇瞇", "吞吞吐吐", "害怕", "失望"], hint: "媽媽開心微笑的神態！" },
+            { before: "文樂說話", after: "，好像隱瞞了甚麼事情似的。", answer: "吞吞吐吐", options: ["吞吞吐吐", "歡歡喜喜", "樂滋滋", "整整齊齊"], hint: "不敢直接說出口的說話神態！" },
+            { before: "我有一個", after: "、開朗的小妹妹。", answer: "活潑", options: ["活潑", "扁扁", "難受", "挺直"], hint: "常和「開朗」一起形容性格充滿活力！" }
+          ],
+          stage3Reorders: [
+            { parts: ["妹妹擁有一雙", "明亮的大眼睛，", "十分討人喜愛。"], full: "妹妹擁有一雙明亮的大眼睛，十分討人喜愛。" },
+            { parts: ["這個小娃娃的臉", "圓乎乎的，", "像一個紅蘋果。"], full: "這個小娃娃的臉圓乎乎的，像一個紅蘋果。" },
+            { parts: ["我幫老師", "拾起", "掉在地上的作業。"], full: "我幫老師拾起掉在地上的作業。" },
+            { parts: ["聽到老師宣佈", "自己得獎那一刻，", "我興奮得跳起來。"], full: "聽到老師宣佈自己得獎那一刻，我興奮得跳起來。" },
+            { parts: ["子健性格善良，", "樂於幫助別人，", "大家都很喜歡他。"], full: "子健性格善良，樂於幫助別人，大家都很喜歡他。" }
+          ],
+          formula: {
+            label: "寫人描寫公式：👤 人物 ＋ 👀 外貌／性格 ＋ ✨ 動作／神態",
+            slots: [
+              { title: "👤 人物", color: "c-cyan", choices: ["我的小妹妹", "張老師", "子健同學", "可愛的小娃娃", "爸爸", "班長"] },
+              { title: "👀 外貌／性格", color: "c-orange", choices: ["擁有一雙明亮的大眼睛，", "性格活潑又善良，", "的臉圓乎乎的，", "有一把烏黑的頭髮，", "既聰明又認真，"] },
+              { title: "✨ 動作／神態", color: "c-purple", choices: ["常常笑瞇瞇地幫助別人。", "興奮得跳起來。", "歡歡喜喜地唱起歌來。", "認真地拾起地上的作業。", "十分討人喜愛。"] }
+            ],
+            assemble: (vals) => `${vals[0]}${vals[1]}${vals[2]}`
+          },
+          monopolyPool: {
+            classify: [
+              { q: "「拾／抓／撿／搬」全都是哪一類動作？", opts: ["外貌", "手部動作", "足口動作", "心理與神態"], ans: "手部動作" },
+              { q: "「圓乎乎」是用來描寫人的哪一部分？", opts: ["手部動作", "外貌面型", "口部動作", "性格"], ans: "外貌面型" },
+              { q: "「自言自語」屬於哪一類詞語？", opts: ["手部動作", "外貌", "足部動作", "說話神態"], ans: "說話神態" },
+              { q: "「散步」屬於哪一類詞語？", opts: ["足部動作", "手部動作", "外貌", "性格"], ans: "足部動作" }
+            ],
+            collocation: [
+              { q: "搭配正確的詞語：「一雙（　）的大眼睛」", opts: ["亮晶晶", "扁扁", "瘦削", "吞吞吐吐"], ans: "亮晶晶" },
+              { q: "搭配正確的詞語：「弟弟（　）地跑跑跳跳。」", opts: ["歡歡喜喜", "薄薄", "烏黑", "瘦削"], ans: "歡歡喜喜" },
+              { q: "搭配正確的詞語：「賊人個子很高，面型（　）。」", opts: ["瘦削", "整整齊齊", "樂滋滋", "笑呵呵"], ans: "瘦削" }
+            ],
+            oddOneOut: [
+              { q: "🔥 找出「不是手部動作」的詞語：", opts: ["拾", "提", "抱", "踢"], ans: "踢", tip: "「踢」要用腳，是足部動作喔！" },
+              { q: "🔥 找出「不是描寫性格」的詞語：", opts: ["勇敢", "開朗", "善良", "跌倒"], ans: "跌倒", tip: "「跌倒」是足部動作！" }
+            ],
+            makeWords: ["亮晶晶", "笑瞇瞇", "活潑", "拾起", "圓乎乎", "烏黑"],
+            wordBank: ["小妹妹", "老師", "有一雙亮晶晶的大眼睛，", "性格活潑又善良，", "笑瞇瞇地", "幫助別人。", "拾起地上的作業。"]
+          }
+        },
+
+        things: {
+          id: "things",
+          title: "🌈 寫物篇",
+          parkName: "彩虹寫物奇境",
+          desc: "動物・植物・食物・物品｜觀察外形、顏色、味道與動作",
+          cardClass: "w-things",
+          categories: [
+            {
+              key: "animal",
+              name: "動物",
+              icon: "🐾",
+              pipeClass: "pipe-red",
+              chipClass: "c-red",
+              groups: [
+                { sub: "家畜", words: ["狗", "貓", "牛", "羊", "馬", "豬", "兔"] },
+                { sub: "野獸", words: ["熊", "象", "猴子", "獅子", "老虎", "狐狸", "長頸鹿", "大熊貓"] },
+                { sub: "禽鳥", words: ["鳥", "鵝", "公雞", "鴨子", "鴿子", "天鵝", "鷹", "海鷗", "鴕鳥", "烏鴉", "燕子", "企鵝"] },
+                { sub: "昆蟲", words: ["昆蟲", "蝴蝶", "蜜蜂", "螞蟻", "蜻蜓", "蚊子", "蒼蠅", "螳螂", "蟑螂"] },
+                { sub: "其他動物", words: ["魚", "青蛙", "老鼠", "烏龜", "蝙蝠"] },
+                { sub: "動物外貌", words: ["大", "小", "長", "短", "胖", "瘦", "圓", "尖", "粗", "幼", "明亮", "可愛", "美麗", "白", "黑", "灰", "黃", "紅", "金", "雪白", "烏黑", "翠綠", "紅紅"] },
+                { sub: "動物動作", words: ["飛", "游", "爬", "跳", "跑", "追", "叫", "唱", "吃", "拾", "拿", "抓", "摸", "摘", "捉", "坐", "站", "打架", "洗澡", "點頭", "散步"] }
+              ],
+              stage1Pool: ["狗", "貓", "大熊貓", "長頸鹿", "猴子", "天鵝", "企鵝", "蝴蝶", "蜜蜂", "蜻蜓", "青蛙", "烏龜"]
+            },
+            {
+              key: "plant",
+              name: "植物",
+              icon: "🌻",
+              pipeClass: "pipe-green",
+              chipClass: "c-green",
+              groups: [
+                { sub: "草", words: ["草", "草地"] },
+                { sub: "花", words: ["花", "花瓣", "花蕊", "桃花", "菊花", "荷花", "百合花", "木棉花", "向日葵", "洋紫荊", "太陽花", "四季桔", "水仙", "劍蘭", "牡丹"] },
+                { sub: "樹", words: ["葉", "枝", "根", "樹幹", "果子", "果實", "樹木", "樹蔭", "楊柳"] },
+                { sub: "形容植物", words: ["大", "小", "長", "短", "圓", "尖", "彎", "直", "粗", "幼", "高", "軟", "硬", "光滑", "凹凸不平", "香", "淡", "濃", "芬芳", "清香", "清新", "芳香"] }
+              ],
+              stage1Pool: ["草地", "花瓣", "桃花", "荷花", "木棉花", "向日葵", "洋紫荊", "水仙", "樹幹", "果實", "楊柳", "樹蔭"]
+            },
+            {
+              key: "food",
+              name: "食物",
+              icon: "🍉",
+              pipeClass: "pipe-orange",
+              chipClass: "c-orange",
+              groups: [
+                { sub: "水果", words: ["梨", "蘋果", "香蕉", "西瓜", "草莓", "葡萄", "橙子", "荔枝", "龍眼", "櫻桃", "楊桃"] },
+                { sub: "蔬菜", words: ["蔬菜", "茄子", "冬瓜", "黃瓜", "蘿蔔", "蕃茄", "菠菜", "大白菜"] },
+                { sub: "其他食物", words: ["牛奶", "汽水", "糖果", "巧克力", "蛋糕", "餅乾", "雞蛋", "雞腿"] },
+                { sub: "形容食物", words: ["香", "甜", "酸", "苦", "辣", "鹹", "可口"] }
+              ],
+              stage1Pool: ["蘋果", "香蕉", "西瓜", "草莓", "葡萄", "荔枝", "茄子", "蘿蔔", "菠菜", "牛奶", "蛋糕", "餅乾"]
+            },
+            {
+              key: "object",
+              name: "物品",
+              icon: "🧸",
+              pipeClass: "pipe-blue",
+              chipClass: "c-blue",
+              groups: [
+                { sub: "玩具", words: ["洋娃娃", "布娃娃", "音樂小丑", "電動小狗", "玩具熊", "機器人", "玩具槍", "玩具車", "玩具飛機", "跳棋", "拼圖", "七巧板", "積木", "彩泥", "繩子", "皮球", "氣球", "玩具琴", "小風車", "遊戲機", "風箏"] },
+                { sub: "學習用品", words: ["書包", "課本", "作業本", "手冊", "字典", "紙", "鉛筆", "文具盒", "尺子", "橡皮", "剪刀", "顏色筆"] },
+                { sub: "衣物", words: ["衣裳", "裙子", "手套", "帽子", "口袋"] },
+                { sub: "形容物品", words: ["大", "小", "長", "短", "圓", "尖", "彎", "粗", "幼", "閃", "軟", "硬", "光滑", "平坦", "明亮", "美麗", "漂亮", "可愛", "有趣", "乾淨", "神奇", "益智", "柔軟", "整齊", "全自動", "電動", "先進", "亮晶晶", "金閃閃", "光亮亮", "軟綿綿", "毛茸茸", "圓乎乎", "胖乎乎", "變化多端", "閃閃發光"] }
+              ],
+              stage1Pool: ["洋娃娃", "機器人", "玩具車", "積木", "皮球", "風箏", "書包", "鉛筆", "文具盒", "橡皮", "衣裳", "帽子"]
+            }
+          ],
+          sentences: [
+            "大熊貓的頭部是圓圓的，有兩隻黑色的耳朵。",
+            "大熊貓正在吃竹枝。",
+            "小兔的耳朵是長長的，毛是白白的。",
+            "白鵝在池塘裏快活地游泳。",
+            "猴子站在樹上好奇地看風景。",
+            "軟綿綿的草地上長滿了漂亮的小花。",
+            "木棉花是橙紅色的，外形像燈泡。",
+            "我愛木棉花，因為木棉花開代表溫暖的春天到了。",
+            "春節的時候，人們喜歡在家中擺放四季桔，寓意大吉大利。",
+            "這棵大樹枝葉茂盛，還結出很多果實。",
+            "花園裏的玫瑰花散發出芳香的氣味。",
+            "香蕉的皮是黃色的，果肉是軟軟的。",
+            "西瓜是圓圓的、大大的，像一個大皮球。",
+            "切開兩半的西瓜，像兩個大碗。",
+            "西瓜多汁，味道是甜甜的。",
+            "這道用茄子煮的菜，吃起來挺辣的。",
+            "媽媽做的餅乾特別香脆可口。",
+            "洋娃娃有一雙亮晶晶的大眼睛，一個紅紅的嘴巴。它穿着一身紫色的連衣裙，真是美麗極了。",
+            "玩具小熊穿着軍服，胸前掛着一個大鼓。給它上發條後，它會一邊走，一邊神氣地打鼓。",
+            "我的玩具跑車是藍色的。它可以向各個方向開動，碰到物品會自動拐彎，十分有趣。",
+            "這是一個五顏六色的小皮球，拍一拍，跳一跳。",
+            "我把幾枝鉛筆、一塊橡皮和一把尺子放進文具盒裏。"
+          ],
+          stage2Questions: [
+            { before: "大熊貓的頭部是", after: "的，有兩隻黑色的耳朵。", answer: "圓圓", options: ["圓圓", "尖尖", "酸酸", "閃閃發光"], hint: "大熊貓的頭是甚麼形狀呢？" },
+            { before: "白鵝在池塘裏快活地", after: "。", answer: "游泳", options: ["游泳", "飛", "打架", "寫字"], hint: "鵝在池塘水裏做什麼動作？" },
+            { before: "", after: "的草地上長滿了漂亮的小花。", answer: "軟綿綿", options: ["軟綿綿", "凹凸不平", "酸甜", "金閃閃"], hint: "踩在綠草地上舒服柔柔的感覺！" },
+            { before: "木棉花是橙紅色的，外形像", after: "。", answer: "燈泡", options: ["燈泡", "皮球", "水果", "鉛筆"], hint: "木棉花瓣鼓鼓的，像什麼發亮物品？" },
+            { before: "花園裏的玫瑰花散發出", after: "的氣味。", answer: "芳香", options: ["芳香", "苦澀", "凹凸不平", "全自動"], hint: "形容花朵好聞的氣味！" },
+            { before: "西瓜是圓圓的、大大的，像一個", after: "。", answer: "大皮球", options: ["大皮球", "大碗", "水仙", "文具盒"], hint: "圓圓滾滾的玩具喔！" },
+            { before: "切開兩半的西瓜，像兩個", after: "。", answer: "大碗", options: ["大碗", "七巧板", "樹幹", "花蕊"], hint: "半圓形中空的餐具！" },
+            { before: "媽媽做的餅乾特別香脆", after: "。", answer: "可口", options: ["可口", "益智", "雪白", "翠綠"], hint: "形容食物十分好吃！" },
+            { before: "我把幾枝鉛筆、一塊橡皮和一把尺子放進", after: "裏。", answer: "文具盒", options: ["文具盒", "池塘", "草地", "樹蔭"], hint: "用來裝學習文具的盒子！" },
+            { before: "我的玩具跑車碰到物品會自動拐彎，十分", after: "。", answer: "有趣", options: ["有趣", "凹凸不平", "芳香", "酸苦"], hint: "好玩極了的意思！" }
+          ],
+          stage3Reorders: [
+            { parts: ["小兔的耳朵", "是長長的，", "毛是白白的。"], full: "小兔的耳朵是長長的，毛是白白的。" },
+            { parts: ["軟綿綿的草地上", "長滿了", "漂亮的小花。"], full: "軟綿綿的草地上長滿了漂亮的小花。" },
+            { parts: ["花園裏的玫瑰花", "散發出", "芳香的氣味。"], full: "花園裏的玫瑰花散發出芳香的氣味。" },
+            { parts: ["西瓜多汁，", "味道是", "甜甜的。"], full: "西瓜多汁，味道是甜甜的。" },
+            { parts: ["我把幾枝鉛筆和尺子", "放進", "文具盒裏。"], full: "我把幾枝鉛筆和尺子放進文具盒裏。" }
+          ],
+          formula: {
+            label: "寫物描寫公式：🌈 事物名稱 ＋ 🎨 外形／顏色／質感 ＋ ⚡ 動作／味道／特點",
+            slots: [
+              { title: "🌈 事物名稱", color: "c-red", choices: ["大熊貓", "白鵝", "木棉花", "西瓜", "洋娃娃", "玩具車", "向日葵"] },
+              { title: "🎨 外形／顏色／質感", color: "c-yellow", choices: ["圓圓的、大大的，", "雪白又可愛，", "是橙紅色的，", "亮晶晶又漂亮，", "軟綿綿的，", "金閃閃的，"] },
+              { title: "⚡ 動作／味道／特點", color: "c-cyan", choices: ["正在快樂地吃竹枝。", "在池塘裏快活地游泳。", "散發出清香的氣味。", "味道是甜甜的、十分可口。", "碰到物品會自動拐彎，十分有趣。"] }
+            ],
+            assemble: (vals) => `${vals[0]}${vals[1]}${vals[2]}`
+          },
+          monopolyPool: {
+            classify: [
+              { q: "「洋紫荊」和「四季桔」屬於哪一類？", opts: ["動物", "植物", "食物", "物品"], ans: "植物" },
+              { q: "「七巧板」和「彩泥」屬於哪一類？", opts: ["動物", "植物", "食物", "物品"], ans: "物品" },
+              { q: "「荔枝」和「楊桃」屬於哪一類？", opts: ["動物", "植物", "食物", "物品"], ans: "食物" },
+              { q: "「企鵝」和「海鷗」屬於哪一類？", opts: ["動物", "植物", "食物", "物品"], ans: "動物" }
+            ],
+            collocation: [
+              { q: "搭配正確的形容詞：「（　）的玩具小熊」", opts: ["毛茸茸", "香脆可口", "凹凸不平", "清香"], ans: "毛茸茸" },
+              { q: "搭配正確的形容詞：「（　）的樹幹」", opts: ["凹凸不平", "香脆可口", "酸甜", "全自動"], ans: "凹凸不平" },
+              { q: "搭配正確的詞語：「（　）的星星燈閃閃發光。」", opts: ["金閃閃", "軟綿綿", "酸溜溜", "胖乎乎"], ans: "金閃閃" }
+            ],
+            oddOneOut: [
+              { q: "🔥 找出「不是水果」的詞語：", opts: ["櫻桃", "葡萄", "草莓", "菠菜"], ans: "菠菜", tip: "菠菜是蔬菜，不是水果喔！" },
+              { q: "🔥 找出「不是學習用品」的詞語：", opts: ["字典", "手冊", "尺子", "風箏"], ans: "風箏", tip: "風箏是玩具喔！" }
+            ],
+            makeWords: ["毛茸茸", "亮晶晶", "大熊貓", "西瓜", "芳香", "玩具車"],
+            wordBank: ["大熊貓", "小兔", "圓圓的西瓜", "玩具車", "亮晶晶又可愛，", "味道甜甜的，", "在草地上快活地跑。", "十分有趣又迷人。"]
+          }
+        }
+      };
+
+      /* =========================================================================
+       * 2. SOUND FX (Web Audio API Mario-style chiptune synthesis)
+       * ========================================================================= */
+      const SoundFX = {
+        ctx: null,
+        getCtx() {
+          if (!State.soundOn) return null;
+          try {
+            if (!this.ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (AC) this.ctx = new AC();
+            }
+            if (this.ctx && this.ctx.state === "suspended") {
+              this.ctx.resume().catch(() => {});
+            }
+            return this.ctx;
+          } catch (e) {
+            return null;
+          }
+        },
+        tone(freq, dur, type = "square", delay = 0, vol = 0.08, endFreq = null) {
+          const ctx = this.getCtx();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+            gain.gain.setValueAtTime(vol, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+          } catch (e) {}
+        },
+        coin() {
+          this.tone(988, 0.07, "square", 0, 0.07);
+          this.tone(1319, 0.24, "square", 0.07, 0.07);
+        },
+        jump() {
+          this.tone(240, 0.16, "square", 0, 0.07, 680);
+        },
+        pipe() {
+          this.tone(440, 0.09, "triangle", 0, 0.12, 160);
+          this.tone(360, 0.09, "triangle", 0.08, 0.12, 140);
+          this.tone(280, 0.12, "triangle", 0.16, 0.12, 120);
+        },
+        correct() {
+          this.tone(523, 0.08, "triangle", 0, 0.1);
+          this.tone(659, 0.08, "triangle", 0.08, 0.1);
+          this.tone(784, 0.16, "triangle", 0.16, 0.11);
+        },
+        wrong() {
+          this.tone(260, 0.12, "sawtooth", 0, 0.055, 180);
+          this.tone(190, 0.18, "sawtooth", 0.11, 0.055, 130);
+        },
+        dice() {
+          [0, 0.08, 0.16, 0.24, 0.33].forEach((d, i) => {
+            this.tone(340 + i * 75, 0.05, "square", d, 0.05);
+          });
+        },
+        hop() {
+          this.tone(420, 0.09, "sine", 0, 0.09, 640);
+        },
+        victory() {
+          const notes = [523, 659, 784, 1046, 784, 1046];
+          const delays = [0, 0.09, 0.18, 0.27, 0.42, 0.54];
+          notes.forEach((f, idx) => this.tone(f, idx === 5 ? 0.36 : 0.11, "triangle", delays[idx], 0.11));
+        }
+      };
+
+      /* =========================================================================
+       * 3. SPEECH MANAGER (Cantonese zh-HK <-> Mandarin zh-TW / zh-CN)
+       * ========================================================================= */
+      const SpeechManager = {
+        voices: [],
+        init() {
+          if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+          const load = () => {
+            try {
+              this.voices = window.speechSynthesis.getVoices() || [];
+            } catch (e) {
+              this.voices = [];
+            }
+          };
+          load();
+          try {
+            window.speechSynthesis.onvoiceschanged = load;
+          } catch (e) {}
+        },
+        pickVoice(mode) {
+          if (!this.voices.length && "speechSynthesis" in window) {
+            try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+          }
+          if (mode === "cantonese") {
+            return (
+              this.voices.find((v) => /^zh[-_]HK|^yue/i.test(v.lang)) ||
+              this.voices.find((v) => /Cantonese|粵|Sinji|HiuGaai|HiuMaan|WanLung/i.test(v.name)) ||
+              null
+            );
+          }
+          return (
+            this.voices.find((v) => /^zh[-_]TW|^cmn[-_]Hant/i.test(v.lang)) ||
+            this.voices.find((v) => /^zh[-_]CN|^cmn/i.test(v.lang)) ||
+            this.voices.find((v) => /Mandarin|國語|普通話|Meijia|Tingting|Xiaoxiao|HsiaoChen/i.test(v.name)) ||
+            null
+          );
+        },
+        speak(text, force = false) {
+          if (!text) return;
+          if (!force && !State.autoSpeak) return;
+          if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(String(text));
+            const voice = this.pickVoice(State.langMode);
+            if (voice) {
+              utter.voice = voice;
+              utter.lang = voice.lang;
+            } else {
+              utter.lang = State.langMode === "cantonese" ? "zh-HK" : "zh-TW";
+            }
+            utter.rate = 0.88;
+            utter.pitch = State.langMode === "cantonese" ? 1.06 : 1.05;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        },
+        stop() {
+          try {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+      };
+
+      /* =========================================================================
+       * 4. PERSISTENT STORAGE & GLOBAL STATE
+       * ========================================================================= */
+      const STORAGE_KEY = "mario_rainbow_vocab_park_v1";
+
+      const Store = {
+        load() {
+          const fallback = {
+            langMode: "cantonese",
+            autoSpeak: true,
+            soundOn: true,
+            coins: 0,
+            stars: {},
+            portfolio: []
+          };
+          try {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            return {
+              langMode: parsed.langMode === "mandarin" ? "mandarin" : "cantonese",
+              autoSpeak: typeof parsed.autoSpeak === "boolean" ? parsed.autoSpeak : true,
+              soundOn: typeof parsed.soundOn === "boolean" ? parsed.soundOn : true,
+              coins: Number(parsed.coins) || 0,
+              stars: parsed.stars && typeof parsed.stars === "object" ? parsed.stars : {},
+              portfolio: Array.isArray(parsed.portfolio) ? parsed.portfolio : []
+            };
+          } catch (e) {
+            return fallback;
+          }
+        },
+        save() {
+          try {
+            window.localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({
+                langMode: State.langMode,
+                autoSpeak: State.autoSpeak,
+                soundOn: State.soundOn,
+                coins: State.coins,
+                stars: State.stars,
+                portfolio: State.portfolio
+              })
+            );
+          } catch (e) {}
+        }
+      };
+
+      const saved = Store.load();
+      const State = {
+        view: "home", // home | stage1 | stage2 | stage3 | stage4
+        worldId: "story",
+        langMode: saved.langMode,
+        autoSpeak: saved.autoSpeak,
+        soundOn: saved.soundOn,
+        coins: saved.coins,
+        stars: saved.stars, // key: `${worldId}_${stageNum}` -> 1..3
+        portfolio: saved.portfolio,
+        timers: [],
+        stageData: null
+      };
+
+      function regTimer(id) {
+        State.timers.push(id);
+        return id;
+      }
+
+      function clearAllTimers() {
+        State.timers.forEach((id) => {
+          clearTimeout(id);
+          clearInterval(id);
+        });
+        State.timers = [];
+      }
+
+      function addCoins(amount) {
+        State.coins += amount;
+        Store.save();
+        updateHud();
+      }
+
+      function recordStageStars(worldId, stageNum, starsEarned) {
+        const key = `${worldId}_${stageNum}`;
+        const prev = State.stars[key] || 0;
+        if (starsEarned > prev) {
+          State.stars[key] = starsEarned;
+          Store.save();
+        }
+        updateHud();
+      }
+
+      function getTotalStars() {
+        return Object.values(State.stars).reduce((a, b) => a + (Number(b) || 0), 0);
+      }
+
+      function getWorldStars(worldId) {
+        return [1, 2, 3, 4].reduce((sum, s) => sum + (State.stars[`${worldId}_${s}`] || 0), 0);
+      }
+
+      function saveSentenceToPortfolio(worldId, text, sourceLabel) {
+        const clean = text.trim();
+        if (!clean) return;
+        State.portfolio.unshift({
+          id: Date.now() + "_" + Math.floor(Math.random() * 1000),
+          worldId,
+          worldTitle: BOOKLET_DATA[worldId].title,
+          text: clean,
+          source: sourceLabel,
+          time: new Date().toLocaleDateString("zh-HK")
+        });
+        if (State.portfolio.length > 60) State.portfolio.length = 60;
+        Store.save();
+      }
+
+      /* =========================================================================
+       * 5. HELPERS & ORIGINAL 3D MARIO-STYLE HERO SVG
+       * ========================================================================= */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function escHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let heroSvgSeq = 0;
+      function heroSVG(cls = "") {
+        const uid = ++heroSvgSeq;
+        return `
+          <svg class="${cls}" viewBox="0 0 96 104" width="68" height="74" aria-hidden="true">
+            <defs>
+              <linearGradient id="capRed_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF6B84"/>
+                <stop offset="100%" stop-color="#E5143B"/>
+              </linearGradient>
+              <linearGradient id="suitBlue_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5B8BFF"/>
+                <stop offset="100%" stop-color="#1E43D6"/>
+              </linearGradient>
+              <radialGradient id="skinG_${uid}" cx="42%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#FFE0C2"/>
+                <stop offset="100%" stop-color="#FFB98A"/>
+              </radialGradient>
+            </defs>
+            <!-- Boots -->
+            <ellipse cx="34" cy="94" rx="12" ry="7" fill="#7D3B0D" stroke="#FFF" stroke-width="2.5"/>
+            <ellipse cx="62" cy="94" rx="12" ry="7" fill="#7D3B0D" stroke="#FFF" stroke-width="2.5"/>
+            <!-- Overalls -->
+            <rect x="27" y="54" width="42" height="36" rx="14" fill="url(#suitBlue_${uid})" stroke="#FFF" stroke-width="2.5"/>
+            <circle cx="37" cy="64" r="4" fill="#FFD900" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="59" cy="64" r="4" fill="#FFD900" stroke="#FFF" stroke-width="1.5"/>
+            <!-- White Gloves -->
+            <circle cx="18" cy="65" r="9" fill="#FFFFFF" stroke="#1A103D" stroke-width="2"/>
+            <circle cx="78" cy="65" r="9" fill="#FFFFFF" stroke="#1A103D" stroke-width="2"/>
+            <!-- Head -->
+            <circle cx="48" cy="37" r="22" fill="url(#skinG_${uid})" stroke="#FFF" stroke-width="2.5"/>
+            <!-- Rosy Cheeks & Smile -->
+            <circle cx="34" cy="42" r="4" fill="#FF7992" opacity="0.75"/>
+            <circle cx="62" cy="42" r="4" fill="#FF7992" opacity="0.75"/>
+            <path d="M40,46 Q48,53 56,46" fill="none" stroke="#8C2600" stroke-width="3" stroke-linecap="round"/>
+            <!-- Big Eyes -->
+            <ellipse cx="40" cy="34" rx="4" ry="6" fill="#1A103D"/>
+            <ellipse cx="56" cy="34" rx="4" ry="6" fill="#1A103D"/>
+            <circle cx="39" cy="31.5" r="1.7" fill="#FFF"/>
+            <circle cx="55" cy="31.5" r="1.7" fill="#FFF"/>
+            <!-- 3D Rainbow Star Explorer Cap -->
+            <path d="M23,28 Q48,2 73,28 Z" fill="url(#capRed_${uid})" stroke="#FFF" stroke-width="2.5"/>
+            <path d="M22,27 Q48,20 75,27 Q78,33 70,33 Q48,27 24,32 Z" fill="#FF2A55" stroke="#FFF" stroke-width="2"/>
+            <circle cx="48" cy="17" r="7.5" fill="#FFF" stroke="#FFD900" stroke-width="2"/>
+            <text x="48" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#FF7B00">★</text>
+          </svg>
+        `;
+      }
+
+      function kartSVG() {
+        return `
+          <svg viewBox="0 0 112 72" width="84" height="54" aria-hidden="true">
+            <rect x="10" y="34" width="86" height="22" rx="11" fill="#FF2A55" stroke="#FFF" stroke-width="3"/>
+            <path d="M22,34 L38,18 L66,18 L80,34 Z" fill="#FFD900" stroke="#FFF" stroke-width="2.5"/>
+            <circle cx="52" cy="16" r="10" fill="#FFE0C2" stroke="#FFF" stroke-width="2"/>
+            <path d="M41,14 Q52,2 63,14 Z" fill="#FF2A55" stroke="#FFF" stroke-width="2"/>
+            <circle cx="30" cy="56" r="12" fill="#1A103D" stroke="#FFF" stroke-width="3"/>
+            <circle cx="30" cy="56" r="5" fill="#00C2FF"/>
+            <circle cx="80" cy="56" r="12" fill="#1A103D" stroke="#FFF" stroke-width="3"/>
+            <circle cx="80" cy="56" r="5" fill="#FFD900"/>
+          </svg>
+        `;
+      }
+
+      function triggerFireworks() {
+        const layer = document.getElementById("firework-layer");
+        if (!layer) return;
+        const colors = ["#FF2A5F", "#FF7B00", "#FFD900", "#00D26A", "#00C2FF", "#B83BFF", "#FFFFFF"];
+        const centers = [
+          { x: 25, y: 35 },
+          { x: 50, y: 25 },
+          { x: 75, y: 38 }
+        ];
+        centers.forEach((c, ci) => {
+          regTimer(setTimeout(() => {
+            for (let i = 0; i < 16; i++) {
+              const sp = document.createElement("span");
+              sp.className = "spark";
+              const angle = (Math.PI * 2 * i) / 16;
+              const dist = 60 + Math.random() * 90;
+              sp.style.left = c.x + "vw";
+              sp.style.top = c.y + "vh";
+              sp.style.background = colors[i % colors.length];
+              sp.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+              sp.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+              layer.appendChild(sp);
+              regTimer(setTimeout(() => sp.remove(), 1200));
+            }
+          }, ci * 180));
+        });
+      }
+
+      /* =========================================================================
+       * 6. HUD RENDERING & LANGUAGE / MODAL HANDLERS
+       * ========================================================================= */
+      function updateHud() {
+        const hud = document.getElementById("park-hud");
+        if (!hud) return;
+        const inStage = State.view !== "home";
+        const totalStars = getTotalStars();
+
+        hud.innerHTML = `
+          <div class="hud-group">
+            ${inStage ? `<button class="toy-btn c-cyan" id="btn-back-home">🏠 返回樂園地圖</button>` : `<div class="stat-badge c-rainbow">🍄 彩虹王國字詞樂園</div>`}
+            <div class="lang-pill" role="group" aria-label="語音語言切換">
+              <button class="lang-opt ${State.langMode === "cantonese" ? "active" : ""}" id="btn-lang-yue">🇭🇰 廣東話</button>
+              <button class="lang-opt ${State.langMode === "mandarin" ? "active" : ""}" id="btn-lang-man">🗣️ 普通話</button>
+            </div>
+            <button class="toy-btn ${State.autoSpeak ? "c-green" : "c-blue"}" id="btn-toggle-autospeak" title="切換自動朗讀">
+              ${State.autoSpeak ? "🔊 自動讀 ON" : "🔈 自動讀 OFF"}
+            </button>
+            <button class="toy-btn ${State.soundOn ? "c-yellow" : "c-purple"}" id="btn-toggle-sfx" title="切換趣味音效">
+              ${State.soundOn ? "🎵 音效開" : "🔇 音效關"}
+            </button>
+          </div>
+          <div class="hud-group">
+            <div class="stat-badge c-yellow"><span class="coin-spin">🪙</span> <span id="hud-coins">${State.coins}</span> 金幣</div>
+            <div class="stat-badge c-orange">⭐ <span id="hud-stars">${totalStars}</span> / 36 星星</div>
+            <button class="toy-btn c-blue" id="btn-open-vocab">📖 有聲字詞寶典</button>
+            <button class="toy-btn c-purple" id="btn-open-portfolio">🏆 我的作品集 (${State.portfolio.length})</button>
+          </div>
+        `;
+
+        const backBtn = document.getElementById("btn-back-home");
+        if (backBtn) {
+          backBtn.onclick = () => {
+            SoundFX.jump();
+            goHome();
+          };
+        }
+
+        document.getElementById("btn-lang-yue").onclick = () => {
+          State.langMode = "cantonese";
+          Store.save();
+          SoundFX.coin();
+          updateHud();
+          SpeechManager.speak("廣東話模式！", true);
+        };
+
+        document.getElementById("btn-lang-man").onclick = () => {
+          State.langMode = "mandarin";
+          Store.save();
+          SoundFX.coin();
+          updateHud();
+          SpeechManager.speak("普通話模式！", true);
+        };
+
+        document.getElementById("btn-toggle-autospeak").onclick = () => {
+          State.autoSpeak = !State.autoSpeak;
+          Store.save();
+          SoundFX.hop();
+          updateHud();
+        };
+
+        document.getElementById("btn-toggle-sfx").onclick = () => {
+          State.soundOn = !State.soundOn;
+          Store.save();
+          updateHud();
+          if (State.soundOn) SoundFX.coin();
+        };
+
+        document.getElementById("btn-open-vocab").onclick = () => {
+          SoundFX.jump();
+          openVocabModal(State.worldId || "story");
+        };
+
+        document.getElementById("btn-open-portfolio").onclick = () => {
+          SoundFX.jump();
+          openPortfolioModal();
+        };
+      }
+
+      function goHome() {
+        clearAllTimers();
+        SpeechManager.stop();
+        closeModal();
+        State.view = "home";
+        State.stageData = null;
+        renderApp();
+      }
+
+      function startStage(worldId, stageNum) {
+        clearAllTimers();
+        SpeechManager.stop();
+        closeModal();
+        SoundFX.jump();
+        State.worldId = worldId;
+        State.view = "stage" + stageNum;
+        State.stageData = null;
+        renderApp();
+      }
+
+      /* =========================================================================
+       * 7. HOME MAP RENDERER (3 Rainbow 3D World Islands × 4 Stages)
+       * ========================================================================= */
+      function renderHome() {
+        const main = document.getElementById("park-main");
+        const worlds = ["story", "people", "things"];
+
+        const worldCardsHtml = worlds.map((wid) => {
+          const w = BOOKLET_DATA[wid];
+          const wStars = getWorldStars(wid);
+          const stageButtons = STAGE_META.map((st) => {
+            const earned = State.stars[`${wid}_${st.num}`] || 0;
+            const starDisplay = "★".repeat(earned) + "☆".repeat(3 - earned);
+            return `
+              <button class="stage-tile-btn ${st.color}" data-world="${wid}" data-stage="${st.num}">
+                <span class="stage-num-tag">第 ${st.num} 關</span>
+                <span class="stage-icon-big">${st.icon}</span>
+                <span class="stage-name-txt">${st.name}</span>
+                <span class="stage-sub-txt">${st.sub}</span>
+                <span class="stage-stars-row">${starDisplay}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `
+            <section class="world-island ${w.cardClass}">
+              <div class="world-header">
+                <div>
+                  <h2 class="world-badge-title">${w.title}・${w.parkName}</h2>
+                  <p class="world-desc">${w.desc}</p>
+                </div>
+                <span class="world-star-pill c-yellow">⭐ ${wStars}/12</span>
+              </div>
+              <div class="stage-grid-4">
+                ${stageButtons}
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        main.innerHTML = `
+          <section class="hero-banner">
+            <div class="hero-title-wrap">
+              <h1 class="hero-title">🌈 彩虹王國字詞樂園</h1>
+              <div class="hero-sub">記詞語 × 學搭配 × 造好句｜3 大篇章 × 4 種立體遊戲等你挑戰！</div>
+            </div>
+            <div class="hero-mascot-box">
+              ${heroSVG()}
+              <div class="mascot-speech">
+                哈囉小探險家！選一個王國開始闖關吧！上方可隨時切換 <b>廣東話 / 普通話</b> 朗讀喔！
+              </div>
+            </div>
+          </section>
+
+          <section class="worlds-grid" aria-label="字詞樂園三大園區">
+            ${worldCardsHtml}
+          </section>
+        `;
+
+        main.querySelectorAll(".stage-tile-btn").forEach((btn) => {
+          btn.onclick = () => {
+            startStage(btn.dataset.world, Number(btn.dataset.stage));
+          };
+        });
+      }
+
+      /* =========================================================================
+       * 8. STAGE 1: 🌈 彩虹水管大分類 (Drag & Drop + Click Pipes)
+       * ========================================================================= */
+      function initStage1() {
+        const world = BOOKLET_DATA[State.worldId];
+        const items = [];
+        world.categories.forEach((cat, idx) => {
+          const picked = shuffle(cat.stage1Pool).slice(0, 3);
+          picked.forEach((word) => {
+            items.push({
+              word,
+              catIndex: idx,
+              catName: cat.name,
+              colorClass: RAINBOW_CLASSES[(idx * 2 + items.length) % RAINBOW_CLASSES.length]
+            });
+          });
+        });
+        State.stageData = {
+          items: shuffle(items),
+          index: 0,
+          firstTryCorrect: 0,
+          hadMistakeOnCurrent: false,
+          locked: false,
+          pipeCounts: [0, 0, 0, 0],
+          feedback: { text: "把浮空雲朵上的詞語拖進或點進正確顏色的彩虹水管！", color: "c-cyan" }
+        };
+      }
+
+      function renderStage1() {
+        if (!State.stageData) initStage1();
+        const world = BOOKLET_DATA[State.worldId];
+        const d = State.stageData;
+        const main = document.getElementById("park-main");
+        const cur = d.items[d.index];
+
+        const pipesHtml = world.categories.map((cat, idx) => `
+          <button class="mario-pipe-btn ${cat.pipeClass}" data-pipe="${idx}">
+            <div class="pipe-lip"></div>
+            <div class="pipe-body">
+              <span class="pipe-icon">${cat.icon}</span>
+              <span class="pipe-label">${cat.name}</span>
+              <span class="pipe-count">已收 ${d.pipeCounts[idx]} 個</span>
+            </div>
+          </button>
+        `).join("");
+
+        main.innerHTML = `
+          <section class="stage-panel">
+            <div class="stage-topbar c-red">
+              <h2 class="stage-title-main">${world.title} — 第 1 關：🌈 彩虹水管大分類</h2>
+              <span class="stage-progress-pill">第 ${Math.min(d.index + 1, d.items.length)} / ${d.items.length} 詞</span>
+            </div>
+
+            <div class="feedback-banner ${d.feedback.color} feedback-pop" id="s1-feedback">
+              <span>${escHtml(d.feedback.text)}</span>
+            </div>
+
+            <div class="cloud-drop-zone" id="s1-cloud-zone">
+              <div style="font-size:14px;font-weight:900;color:#1A103D;background:rgba(255,255,255,0.86);padding:4px 14px;border-radius:999px;border:2px solid #FFF;">
+                ☁️ 拖曳詞語磚塊到水管，或直接點擊下方對應水管！
+              </div>
+              ${cur ? `
+                <div class="word-brick ${cur.colorClass}" id="s1-word-brick" draggable="true">
+                  <span>${escHtml(cur.word)}</span>
+                  <button class="speak-mini-btn" id="s1-speak-word" title="朗讀詞語" type="button">🔊</button>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="pipes-row" id="s1-pipes-row">
+              ${pipesHtml}
+            </div>
+          </section>
+        `;
+
+        if (cur) {
+          SpeechManager.speak(cur.word);
+          const speakBtn = document.getElementById("s1-speak-word");
+          if (speakBtn) {
+            speakBtn.onclick = (e) => {
+              e.stopPropagation();
+              SpeechManager.speak(cur.word, true);
+            };
+          }
+          const brick = document.getElementById("s1-word-brick");
+          if (brick) {
+            brick.ondragstart = (e) => {
+              try { e.dataTransfer.setData("text/plain", String(d.index)); } catch (err) {}
+            };
+          }
+        }
+
+        main.querySelectorAll(".mario-pipe-btn").forEach((pipeBtn) => {
+          const pIdx = Number(pipeBtn.dataset.pipe);
+          pipeBtn.onclick = () => handlePipeSelect(pIdx, pipeBtn);
+          pipeBtn.ondragover = (e) => {
+            e.preventDefault();
+            pipeBtn.classList.add("drag-over");
+          };
+          pipeBtn.ondragleave = () => pipeBtn.classList.remove("drag-over");
+          pipeBtn.ondrop = (e) => {
+            e.preventDefault();
+            pipeBtn.classList.remove("drag-over");
+            handlePipeSelect(pIdx, pipeBtn);
+          };
+        });
+      }
+
+      function handlePipeSelect(pipeIdx, pipeEl) {
+        const d = State.stageData;
+        if (!d || d.locked) return;
+        const world = BOOKLET_DATA[State.worldId];
+        const cur = d.items[d.index];
+        if (!cur) return;
+
+        if (pipeIdx === cur.catIndex) {
+          d.locked = true;
+          SoundFX.pipe();
+          regTimer(setTimeout(() => SoundFX.coin(), 140));
+          if (!d.hadMistakeOnCurrent) d.firstTryCorrect++;
+          d.pipeCounts[pipeIdx]++;
+          addCoins(20);
+
+          const brick = document.getElementById("s1-word-brick");
+          if (brick) brick.classList.add("sucking");
+
+          const burst = document.createElement("span");
+          burst.className = "coin-burst";
+          burst.textContent = "+20 🪙";
+          pipeEl.appendChild(burst);
+
+          d.feedback = {
+            text: `太棒了！「${cur.word}」正是【${cur.catName}】！(+20 金幣)`,
+            color: "c-green"
+          };
+
+          regTimer(setTimeout(() => {
+            d.index++;
+            d.hadMistakeOnCurrent = false;
+            d.locked = false;
+            if (d.index >= d.items.length) {
+              const rate = d.firstTryCorrect / d.items.length;
+              const stars = rate >= 0.85 ? 3 : rate >= 0.6 ? 2 : 1;
+              showVictoryModal(1, stars, `你成功把 ${d.items.length} 個詞語全部送進彩虹水管！（首答正確：${d.firstTryCorrect}/${d.items.length}）`, 60);
+            } else {
+              renderStage1();
+            }
+          }, 520));
+        } else {
+          d.hadMistakeOnCurrent = true;
+          SoundFX.wrong();
+          pipeEl.classList.remove("shake");
+          void pipeEl.offsetWidth;
+          pipeEl.classList.add("shake");
+          const chosenName = world.categories[pipeIdx].name;
+          const fb = document.getElementById("s1-feedback");
+          if (fb) {
+            fb.className = "feedback-banner c-orange feedback-pop";
+            fb.innerHTML = `<span>再想一想：「${escHtml(cur.word)}」不是【${escHtml(chosenName)}】喔！提示：它是【${escHtml(cur.catName)}】！</span>`;
+          }
+          SpeechManager.speak(`再想一想，${cur.word}`);
+        }
+      }
+
+      /* =========================================================================
+       * 9. STAGE 2: ❓ 問號金磚跳頂大挑戰 (2.5D Jump-to-Hit Blocks)
+       * ========================================================================= */
+      function initStage2() {
+        const world = BOOKLET_DATA[State.worldId];
+        const qs = shuffle(world.stage2Questions).slice(0, 8).map((q) => ({
+          ...q,
+          shuffledOptions: shuffle(q.options)
+        }));
+        State.stageData = {
+          questions: qs,
+          index: 0,
+          firstTryCorrect: 0,
+          wrongUsed: new Set(),
+          solved: false,
+          busy: false,
+          heroLeftPct: 50,
+          heroJumping: false,
+          feedback: { text: "點擊空中發亮的「？」問號金磚（或按鍵盤 1–4），讓小英雄跳起來頂出正確詞語！", color: "c-cyan" }
+        };
+      }
+
+      function renderStage2() {
+        if (!State.stageData) initStage2();
+        const world = BOOKLET_DATA[State.worldId];
+        const d = State.stageData;
+        const q = d.questions[d.index];
+        const main = document.getElementById("park-main");
+        const fullSentence = q.before + q.answer + q.after;
+
+        const blockColors = ["c-red", "c-yellow", "c-green", "c-purple"];
+        const blocksHtml = q.shuffledOptions.map((opt, idx) => {
+          const isWrong = d.wrongUsed.has(opt);
+          const isSolvedCorrect = d.solved && opt === q.answer;
+          return `
+            <div class="q-block-col">
+              <button
+                class="q-block-btn ${blockColors[idx]} ${isWrong ? "wrong-used" : ""} ${isSolvedCorrect ? "correct-hit" : ""}"
+                data-opt="${escHtml(opt)}"
+                data-idx="${idx}"
+                ${isWrong || d.solved ? "disabled" : ""}
+              >
+                <div class="q-mark-box">${isSolvedCorrect ? "✓" : "?"}</div>
+                <span class="q-word-txt">${escHtml(opt)}</span>
+              </button>
+              <button class="speak-mini-btn s2-opt-speak" data-word="${escHtml(opt)}" title="聽這個詞" type="button">🔊</button>
+            </div>
+          `;
+        }).join("");
+
+        main.innerHTML = `
+          <section class="stage-panel">
+            <div class="stage-topbar c-yellow">
+              <h2 class="stage-title-main">${world.title} — 第 2 關：❓ 問號金磚跳頂大挑戰</h2>
+              <span class="stage-progress-pill">第 ${d.index + 1} / ${d.questions.length} 題</span>
+            </div>
+
+            <div class="sentence-prompt-box c-blue">
+              <div class="prompt-sentence-text">
+                ${escHtml(q.before)}<span class="blank-slot ${d.solved ? "filled" : ""}">${d.solved ? escHtml(q.answer) : "？"}</span>${escHtml(q.after)}
+              </div>
+              <button class="toy-btn c-yellow" id="s2-speak-q" type="button">🔊 讀出題目</button>
+            </div>
+
+            <div class="feedback-banner ${d.feedback.color} feedback-pop" id="s2-feedback">
+              <span>${escHtml(d.feedback.text)}</span>
+            </div>
+
+            <div class="jump-arena">
+              <div class="blocks-grid-4">
+                ${blocksHtml}
+              </div>
+              <div class="jump-hero-actor ${d.heroJumping ? "is-jumping" : ""}" id="s2-hero" style="left: ${d.heroLeftPct}%;">
+                ${heroSVG()}
+              </div>
+              <div class="arena-floor-bricks"></div>
+            </div>
+          </section>
+        `;
+
+        if (!d.solved && d.wrongUsed.size === 0 && !d.busy) {
+          SpeechManager.speak(q.before + "，甚麼，" + q.after);
+        }
+
+        document.getElementById("s2-speak-q").onclick = () => {
+          SpeechManager.speak(d.solved ? fullSentence : q.before + "，甚麼，" + q.after, true);
+        };
+
+        main.querySelectorAll(".s2-opt-speak").forEach((btn) => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            SpeechManager.speak(btn.dataset.word, true);
+          };
+        });
+
+        main.querySelectorAll(".q-block-btn").forEach((btn) => {
+          btn.onclick = () => handleJumpBlock(btn.dataset.opt, Number(btn.dataset.idx), btn);
+        });
+      }
+
+      function handleJumpBlock(opt, idx, btnEl) {
+        const d = State.stageData;
+        if (!d || d.busy || d.solved) return;
+        const q = d.questions[d.index];
+        d.busy = true;
+
+        let targetPct = [12.5, 37.5, 62.5, 87.5][idx] || 50;
+        const hero = document.getElementById("s2-hero");
+        const arena = document.querySelector(".jump-arena");
+        if (btnEl && arena) {
+          const bRect = btnEl.getBoundingClientRect();
+          const aRect = arena.getBoundingClientRect();
+          if (aRect.width > 0) {
+            targetPct = ((bRect.left + bRect.width / 2 - aRect.left) / aRect.width) * 100;
+          }
+        }
+        d.heroLeftPct = targetPct;
+        if (hero) hero.style.left = targetPct + "%";
+
+        SoundFX.jump();
+        regTimer(setTimeout(() => {
+          d.heroJumping = true;
+          if (hero) hero.classList.add("is-jumping");
+          if (btnEl) {
+            btnEl.classList.remove("hit-bump");
+            void btnEl.offsetWidth;
+            btnEl.classList.add("hit-bump");
+          }
+        }, 140));
+
+        regTimer(setTimeout(() => {
+          d.heroJumping = false;
+          if (hero) hero.classList.remove("is-jumping");
+
+          if (opt === q.answer) {
+            d.solved = true;
+            if (d.wrongUsed.size === 0) d.firstTryCorrect++;
+            addCoins(25);
+            SoundFX.correct();
+            regTimer(setTimeout(() => SoundFX.coin(), 160));
+            const fullSentence = q.before + q.answer + q.after;
+            d.feedback = { text: `頂中啦！「${fullSentence}」(+25 金幣)`, color: "c-green" };
+            renderStage2();
+            SpeechManager.speak(fullSentence);
+
+            regTimer(setTimeout(() => {
+              d.index++;
+              d.wrongUsed = new Set();
+              d.solved = false;
+              d.busy = false;
+              d.heroLeftPct = 50;
+              if (d.index >= d.questions.length) {
+                const rate = d.firstTryCorrect / d.questions.length;
+                const stars = rate >= 0.85 ? 3 : rate >= 0.6 ? 2 : 1;
+                showVictoryModal(2, stars, `小英雄連續頂中 ${d.questions.length} 題好詞金磚！（首跳答對：${d.firstTryCorrect}/${d.questions.length}）`, 70);
+              } else {
+                d.feedback = { text: "準備好了嗎？選出最適合填進空格的問號磚塊！", color: "c-cyan" };
+                renderStage2();
+              }
+            }, 1650));
+          } else {
+            SoundFX.wrong();
+            d.wrongUsed.add(opt);
+            d.busy = false;
+            d.feedback = { text: `「${opt}」不太合適喔！小提示：${q.hint}`, color: "c-orange" };
+            renderStage2();
+          }
+        }, 420));
+      }
+
+      /* =========================================================================
+       * 10. STAGE 3: 🏎️ 彩虹大道造句車 (Phase A: Bridge Reorder + Phase B: Workshop)
+       * ========================================================================= */
+      function initStage3() {
+        const world = BOOKLET_DATA[State.worldId];
+        const reorders = world.stage3Reorders.map((item) => ({
+          ...item,
+          pool: shuffle(item.parts.map((text, origIdx) => ({ id: origIdx, text })))
+        }));
+        const defaultFormulaSelections = world.formula.slots.map((s) => s.choices[0]);
+        State.stageData = {
+          phase: "A", // "A" bridge reorder | "B" workshop
+          reorders,
+          rIndex: 0,
+          placedIds: [],
+          bridgeSolved: false,
+          kartDriving: false,
+          kartDistPx: 0,
+          bridgeScore: 0,
+          formulaSel: defaultFormulaSelections,
+          writerText: world.formula.assemble(defaultFormulaSelections),
+          submittedCount: 0,
+          feedback: { text: "階段一：按順序點擊彩虹詞語積木搭好彩虹橋，讓卡丁車衝過終點！", color: "c-cyan" }
+        };
+      }
+
+      function renderStage3() {
+        if (!State.stageData) initStage3();
+        const world = BOOKLET_DATA[State.worldId];
+        const d = State.stageData;
+        const main = document.getElementById("park-main");
+
+        const phaseTabsHtml = `
+          <div class="phase-tabs">
+            <button class="toy-btn ${d.phase === "A" ? "c-yellow" : "c-blue"}" id="s3-tab-a">
+              🌉 階段一：排詞搭彩虹橋 (${Math.min(d.rIndex + (d.bridgeSolved ? 1 : 0), d.reorders.length)}/${d.reorders.length})
+            </button>
+            <button class="toy-btn ${d.phase === "B" ? "c-yellow" : "c-purple"}" id="s3-tab-b">
+              ✍️ 階段二：超級造句工坊
+            </button>
+          </div>
+        `;
+
+        let bodyHtml = "";
+
+        if (d.phase === "A") {
+          const item = d.reorders[d.rIndex];
+          const slotsHtml = item.parts.map((_, sIdx) => {
+            const tileId = d.placedIds[sIdx];
+            if (tileId === undefined) {
+              return `<div class="slot-chip empty">積木 ${sIdx + 1}</div>`;
+            }
+            const tileObj = item.pool.find((t) => t.id === tileId);
+            const cCls = RAINBOW_CLASSES[sIdx % RAINBOW_CLASSES.length];
+            return `
+              <button class="slot-chip ${cCls} s3-remove-tile" data-sidx="${sIdx}" type="button" title="點我取回">
+                ${escHtml(tileObj.text)}
+              </button>
+            `;
+          }).join("");
+
+          const poolHtml = item.pool
+            .filter((t) => !d.placedIds.includes(t.id))
+            .map((t, idx) => `
+              <div style="display:inline-flex;align-items:center;gap:4px;">
+                <button class="toy-btn ${RAINBOW_CLASSES[(idx + 2) % RAINBOW_CLASSES.length]} s3-add-tile" data-tid="${t.id}" type="button">
+                  ${escHtml(t.text)}
+                </button>
+                <button class="speak-mini-btn s3-tile-speak" data-word="${escHtml(t.text)}" type="button" title="聽詞塊">🔊</button>
+              </div>
+            `).join("");
+
+          bodyHtml = `
+            <div class="rainbow-road-stage">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <span style="font-size:17px;font-weight:900;">第 ${d.rIndex + 1} / ${d.reorders.length} 座斷橋 — 請將詞語按語序拼上橋面！</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="toy-btn c-orange" id="s3-hint-btn" type="button">💡 提示</button>
+                  <button class="toy-btn c-red" id="s3-reset-btn" type="button">🔄 重排</button>
+                </div>
+              </div>
+
+              <div class="road-track-visual">
+                <div class="kart-actor" id="s3-kart" style="transform: translateX(0px);">${kartSVG()}</div>
+                <div class="flagpole-goal">🏁🏰</div>
+              </div>
+
+              <div class="bridge-slots-row" id="s3-slots-row">
+                ${slotsHtml}
+              </div>
+
+              <div class="tile-pool-row">
+                ${poolHtml || `<span style="font-weight:900;color:#FFE45E;">所有積木已放上橋面！快按「開車衝關」檢查語序！</span>`}
+              </div>
+
+              <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                <button class="toy-btn c-green" id="s3-check-bridge" ${d.placedIds.length < item.parts.length || d.bridgeSolved ? "disabled" : ""} type="button" style="font-size:18px;padding:12px 24px;">
+                  🚀 開車衝關！
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          // Phase B: Super Sentence Workshop
+          const slotsGrid = world.formula.slots.map((slot, sIdx) => `
+            <div class="formula-slot-card ${slot.color}">
+              <div style="font-size:16px;font-weight:900;">${escHtml(slot.title)}</div>
+              <div class="formula-chips-wrap">
+                ${slot.choices.map((ch) => `
+                  <button
+                    class="mini-chip-btn s3-f-choice ${d.formulaSel[sIdx] === ch ? "selected" : ""}"
+                    data-sidx="${sIdx}"
+                    data-val="${escHtml(ch)}"
+                    type="button"
+                  >${escHtml(ch)}</button>
+                `).join("")}
+              </div>
+            </div>
+          `).join("");
+
+          bodyHtml = `
+            <div class="vocab-section-box c-cyan">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                <span style="font-size:16px;font-weight:900;color:#1A103D;">🎰 ${escHtml(world.formula.label)}</span>
+                <button class="toy-btn c-yellow" id="s3-random-spin" type="button">🎲 隨機靈感轉盤</button>
+              </div>
+              <div class="formula-grid">
+                ${slotsGrid}
+              </div>
+            </div>
+
+            <div class="vocab-section-box c-rainbow">
+              <label for="s3-writer-input" style="font-size:17px;font-weight:900;">✏️ 我的小作家造句區（可直接修改或加入自己的創意！）：</label>
+              <textarea id="s3-writer-input" class="writer-textarea" placeholder="請寫出一句包含字詞冊詞語的完整句子，別忘了加句號！">${escHtml(d.writerText)}</textarea>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button class="toy-btn c-blue" id="s3-speak-mine" type="button">🔊 聽我造的句</button>
+                  <button class="toy-btn c-yellow" id="s3-submit-mine" type="button">⭐ 提交評分並收藏</button>
+                </div>
+                <span style="font-size:13px;font-weight:900;background:rgba(26,16,61,0.72);color:#FFF;padding:5px 12px;border-radius:999px;">
+                  小貼士：至少用 2 個本篇詞語＋標點符號可得 3 顆星！
+                </span>
+              </div>
+            </div>
+          `;
+        }
+
+        main.innerHTML = `
+          <section class="stage-panel">
+            <div class="stage-topbar c-green">
+              <h2 class="stage-title-main">${world.title} — 第 3 關：🏎️ 彩虹大道造句車</h2>
+              ${phaseTabsHtml}
+            </div>
+            <div class="feedback-banner ${d.feedback.color} feedback-pop" id="s3-feedback">
+              <span>${escHtml(d.feedback.text)}</span>
+            </div>
+            ${bodyHtml}
+          </section>
+        `;
+
+        document.getElementById("s3-tab-a").onclick = () => {
+          SoundFX.hop();
+          d.phase = "A";
+          renderStage3();
+        };
+        document.getElementById("s3-tab-b").onclick = () => {
+          SoundFX.hop();
+          d.phase = "B";
+          d.feedback = { text: "階段二：點選上方彩虹寫作公式積木，或自由改寫成自己的好句！", color: "c-purple" };
+          renderStage3();
+        };
+
+        if (d.phase === "A") {
+          const item = d.reorders[d.rIndex];
+          main.querySelectorAll(".s3-add-tile").forEach((btn) => {
+            btn.onclick = () => {
+              if (d.bridgeSolved) return;
+              SoundFX.hop();
+              const tid = Number(btn.dataset.tid);
+              d.placedIds.push(tid);
+              const tileObj = item.pool.find((t) => t.id === tid);
+              if (tileObj) SpeechManager.speak(tileObj.text);
+              renderStage3();
+            };
+          });
+          main.querySelectorAll(".s3-remove-tile").forEach((btn) => {
+            btn.onclick = () => {
+              if (d.bridgeSolved) return;
+              SoundFX.hop();
+              const sIdx = Number(btn.dataset.sidx);
+              d.placedIds.splice(sIdx, 1);
+              renderStage3();
+            };
+          });
+          main.querySelectorAll(".s3-tile-speak").forEach((btn) => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              SpeechManager.speak(btn.dataset.word, true);
+            };
+          });
+          document.getElementById("s3-reset-btn").onclick = () => {
+            if (d.bridgeSolved) return;
+            SoundFX.hop();
+            d.placedIds = [];
+            renderStage3();
+          };
+          document.getElementById("s3-hint-btn").onclick = () => {
+            SoundFX.coin();
+            d.feedback = { text: `💡 提示：第一塊積木是「${item.parts[0]}」，最後一塊是「${item.parts[item.parts.length - 1]}」！`, color: "c-yellow" };
+            renderStage3();
+          };
+          document.getElementById("s3-check-bridge").onclick = () => {
+            const built = d.placedIds.map((id) => item.pool.find((t) => t.id === id).text).join("");
+            if (built === item.full) {
+              const trackEl = document.querySelector(".road-track-visual");
+              const kartEl = document.getElementById("s3-kart");
+              const flagEl = document.querySelector(".flagpole-goal");
+              let drivePx = 220;
+              if (trackEl && kartEl && flagEl) {
+                drivePx = Math.max(40, trackEl.clientWidth - kartEl.offsetWidth - flagEl.offsetWidth - 34);
+              }
+              d.bridgeSolved = true;
+              d.kartDriving = true;
+              d.kartDistPx = drivePx;
+              d.bridgeScore++;
+              addCoins(30);
+              SoundFX.victory();
+              triggerFireworks();
+              d.feedback = { text: `衝線成功！「${item.full}」(+30 金幣)`, color: "c-green" };
+              renderStage3();
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  const k = document.getElementById("s3-kart");
+                  if (k) k.style.transform = `translateX(${d.kartDistPx}px)`;
+                });
+              });
+              SpeechManager.speak(item.full, true);
+
+              regTimer(setTimeout(() => {
+                d.bridgeSolved = false;
+                d.kartDriving = false;
+                d.kartDistPx = 0;
+                d.placedIds = [];
+                if (d.rIndex < d.reorders.length - 1) {
+                  d.rIndex++;
+                  d.feedback = { text: "太厲害了！繼續搭建下一座彩虹橋！", color: "c-cyan" };
+                  renderStage3();
+                } else {
+                  d.phase = "B";
+                  d.rIndex = 0;
+                  d.feedback = { text: "🎉 彩虹橋全通啦！現在進入「超級造句工坊」，創作屬於你的好句子吧！", color: "c-purple" };
+                  renderStage3();
+                }
+              }, 1750));
+            } else {
+              SoundFX.wrong();
+              d.feedback = { text: `目前拼出「${built}」，語序好像有點怪，點積木調整一下再衝關吧！`, color: "c-orange" };
+              renderStage3();
+            }
+          };
+        } else {
+          const inputEl = document.getElementById("s3-writer-input");
+          inputEl.oninput = () => {
+            d.writerText = inputEl.value;
+          };
+
+          main.querySelectorAll(".s3-f-choice").forEach((btn) => {
+            btn.onclick = () => {
+              SoundFX.hop();
+              const sIdx = Number(btn.dataset.sidx);
+              d.formulaSel[sIdx] = btn.dataset.val;
+              d.writerText = world.formula.assemble(d.formulaSel);
+              renderStage3();
+              SpeechManager.speak(btn.dataset.val);
+            };
+          });
+
+          document.getElementById("s3-random-spin").onclick = () => {
+            SoundFX.dice();
+            d.formulaSel = world.formula.slots.map((slot) => slot.choices[Math.floor(Math.random() * slot.choices.length)]);
+            d.writerText = world.formula.assemble(d.formulaSel);
+            d.feedback = { text: "🎰 靈感轉盤幫你配出新句子啦！可以再自己加字修改喔！", color: "c-yellow" };
+            renderStage3();
+            SpeechManager.speak(d.writerText);
+          };
+
+          document.getElementById("s3-speak-mine").onclick = () => {
+            const val = document.getElementById("s3-writer-input").value.trim();
+            if (val) SpeechManager.speak(val, true);
+          };
+
+          document.getElementById("s3-submit-mine").onclick = () => {
+            const txt = document.getElementById("s3-writer-input").value.trim();
+            if (txt.length < 6) {
+              SoundFX.wrong();
+              d.feedback = { text: "句子太短囉，多寫幾個字讓句子更完整吧！", color: "c-orange" };
+              renderStage3();
+              return;
+            }
+            const allWords = [];
+            world.categories.forEach((c) => c.groups.forEach((g) => g.words.forEach((w) => allWords.push(w))));
+            const matchedWords = [...new Set(allWords.filter((w) => w.length >= 2 && txt.includes(w)))];
+            const hasPunct = /[。！？]$/.test(txt);
+            if (matchedWords.length === 0) {
+              SoundFX.wrong();
+              d.feedback = { text: `請試著在句子裏用上至少一個「${world.title}」詞語喔！`, color: "c-orange" };
+              renderStage3();
+              return;
+            }
+            const stars = matchedWords.length >= 2 && hasPunct && txt.length >= 10 ? 3 : 2;
+            SoundFX.victory();
+            d.submittedCount++;
+            saveSentenceToPortfolio(State.worldId, txt, "彩虹大道造句工坊");
+            SpeechManager.speak(txt, true);
+            showVictoryModal(
+              3,
+              stars,
+              `🏅 榮獲「超級小作家」獎章！你的句子用了【${matchedWords.slice(0, 4).join("、")}】，已收錄到「🏆 我的作品集」！`,
+              50
+            );
+          };
+        }
+      }
+
+      /* =========================================================================
+       * 11. STAGE 4: 🎲 樂園大富翁闖關 (16-Tile 5x5 Rainbow 3D Board + 3D Dice)
+       * ========================================================================= */
+      const BOARD_TYPES = [
+        { type: "start", emoji: "🏁", label: "起點", color: "c-rainbow" },       // 0
+        { type: "classify", emoji: "❓", label: "認詞問號", color: "c-yellow" },  // 1
+        { type: "coin", emoji: "🪙", label: "幸運金幣", color: "c-cyan" },        // 2
+        { type: "colloc", emoji: "⭐", label: "搭配星光", color: "c-purple" },    // 3
+        { type: "pipe", emoji: "🚀", label: "彩虹水管", color: "c-green" },       // 4 -> +2 to 6
+        { type: "fire", emoji: "🔥", label: "辨詞火球", color: "c-red" },         // 5
+        { type: "classify", emoji: "❓", label: "認詞問號", color: "c-yellow" },  // 6
+        { type: "write", emoji: "✍️", label: "造句任務", color: "c-rainbow" },   // 7
+        { type: "colloc", emoji: "⭐", label: "搭配星光", color: "c-purple" },    // 8
+        { type: "coin", emoji: "🪙", label: "幸運金幣", color: "c-cyan" },        // 9
+        { type: "pipe", emoji: "🚀", label: "彩虹水管", color: "c-green" },       // 10 -> +2 to 12
+        { type: "classify", emoji: "❓", label: "認詞問號", color: "c-yellow" },  // 11
+        { type: "fire", emoji: "🔥", label: "辨詞火球", color: "c-red" },         // 12
+        { type: "colloc", emoji: "⭐", label: "搭配星光", color: "c-purple" },    // 13
+        { type: "write", emoji: "✍️", label: "造句任務", color: "c-rainbow" },   // 14
+        { type: "castle", emoji: "🏰", label: "終點城堡", color: "c-rainbow" }    // 15
+      ];
+
+      // 5x5 Perimeter grid positions for indices 0..15 clockwise
+      const BOARD_GRID_POS = [
+        [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], // top row: 0..4
+        [2, 5], [3, 5], [4, 5],                 // right col: 5..7
+        [5, 5], [5, 4], [5, 3], [5, 2], [5, 1], // bottom row R->L: 8..12
+        [4, 1], [3, 1], [2, 1]                  // left col B->T: 13..15
+      ];
+
+      const DICE_ROTATIONS = {
+        1: [0, 0],
+        2: [0, -90],
+        3: [0, 180],
+        4: [0, 90],
+        5: [-90, 0],
+        6: [90, 0]
+      };
+
+      function initStage4() {
+        State.stageData = {
+          pos: 0,
+          diceVal: 1,
+          spinX: 0,
+          spinY: 0,
+          diceTransform: "rotateX(-18deg) rotateY(24deg)",
+          rolling: false,
+          moving: false,
+          tasksDone: 0,
+          tasksRight: 0,
+          feedback: { text: "點擊「🎲 擲骰仔！」出發吧，踩到不同彩色格完成任務就能抵達終點城堡！", color: "c-cyan" }
+        };
+      }
+
+      function renderDiceHTML(transformStr) {
+        return `
+          <div class="dice-scene">
+            <div class="dice-cube" id="s4-dice-cube" style="transform: ${transformStr};">
+              <div class="dice-face f1">
+                <span></span><span></span><span></span>
+                <span></span><span class="pip red"></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+              <div class="dice-face f2">
+                <span class="pip blue"></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span class="pip blue"></span>
+              </div>
+              <div class="dice-face f3">
+                <span class="pip green"></span><span></span><span></span>
+                <span></span><span class="pip green"></span><span></span>
+                <span></span><span></span><span class="pip green"></span>
+              </div>
+              <div class="dice-face f4">
+                <span class="pip purple"></span><span></span><span class="pip purple"></span>
+                <span></span><span></span><span></span>
+                <span class="pip purple"></span><span></span><span class="pip purple"></span>
+              </div>
+              <div class="dice-face f5">
+                <span class="pip orange"></span><span></span><span class="pip orange"></span>
+                <span></span><span class="pip orange"></span><span></span>
+                <span class="pip orange"></span><span></span><span class="pip orange"></span>
+              </div>
+              <div class="dice-face f6">
+                <span class="pip blue"></span><span></span><span class="pip blue"></span>
+                <span class="pip blue"></span><span></span><span class="pip blue"></span>
+                <span class="pip blue"></span><span></span><span class="pip blue"></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStage4() {
+        if (!State.stageData) initStage4();
+        const world = BOOKLET_DATA[State.worldId];
+        const d = State.stageData;
+        const main = document.getElementById("park-main");
+
+        const tilesHtml = BOARD_TYPES.map((tile, idx) => {
+          const [row, col] = BOARD_GRID_POS[idx];
+          const isCur = d.pos === idx;
+          return `
+            <div
+              class="board-tile ${tile.color} ${isCur ? "is-current" : ""}"
+              style="grid-row:${row}; grid-column:${col};"
+            >
+              <span class="tile-num">${idx + 1}</span>
+              <span class="tile-emoji">${tile.emoji}</span>
+              <span class="tile-label">${tile.label}</span>
+              ${isCur ? `<div class="board-pawn">${heroSVG()}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        main.innerHTML = `
+          <section class="stage-panel">
+            <div class="stage-topbar c-purple">
+              <h2 class="stage-title-main">${world.title} — 第 4 關：🎲 樂園大富翁闖關</h2>
+              <span class="stage-progress-pill">位置：第 ${d.pos + 1} / 16 格</span>
+            </div>
+
+            <div class="feedback-banner ${d.feedback.color} feedback-pop" id="s4-feedback">
+              <span>${escHtml(d.feedback.text)}</span>
+            </div>
+
+            <div class="monopoly-board-grid">
+              ${tilesHtml}
+
+              <div class="board-center-arena">
+                <div style="font-size:15px;font-weight:900;color:#1A103D;">
+                  🏰 彩虹冒險棋盤｜目前完成 ${d.tasksDone} 個任務
+                </div>
+                ${renderDiceHTML(d.diceTransform)}
+                <button
+                  class="toy-btn c-red"
+                  id="s4-roll-btn"
+                  ${d.rolling || d.moving ? "disabled" : ""}
+                  style="font-size:17px;padding:10px 22px;"
+                  type="button"
+                >
+                  ${d.rolling ? "🎲 骰仔翻滾中..." : d.moving ? "🏃 前進中..." : "🎲 擲骰仔！"}
+                </button>
+                <div style="font-size:12px;font-weight:800;color:#31255A;">
+                  第 ${d.pos + 1} 格：${BOARD_TYPES[d.pos].emoji} ${BOARD_TYPES[d.pos].label}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById("s4-roll-btn").onclick = handleDiceRoll;
+      }
+
+      function handleDiceRoll() {
+        const d = State.stageData;
+        if (!d || d.rolling || d.moving) return;
+        if (d.pos >= 15) {
+          d.pos = 0;
+        }
+        d.rolling = true;
+        SoundFX.dice();
+
+        const roll = Math.floor(Math.random() * 6) + 1;
+        d.diceVal = roll;
+        d.spinX += 720;
+        d.spinY += 720;
+        const [rx, ry] = DICE_ROTATIONS[roll];
+        d.diceTransform = `rotateX(${d.spinX + rx}deg) rotateY(${d.spinY + ry}deg)`;
+
+        const cube = document.getElementById("s4-dice-cube");
+        const rollBtn = document.getElementById("s4-roll-btn");
+        if (rollBtn) {
+          rollBtn.disabled = true;
+          rollBtn.textContent = "🎲 骰仔翻滾中...";
+        }
+        if (cube) {
+          cube.style.transform = d.diceTransform;
+        }
+
+        regTimer(setTimeout(() => {
+          d.rolling = false;
+          d.moving = true;
+          const targetPos = Math.min(15, d.pos + roll);
+          d.feedback = { text: `擲出了 ${roll} 點！小英雄向前跳躍 ${targetPos - d.pos} 格！`, color: "c-yellow" };
+          stepPawnTo(targetPos);
+        }, 900));
+      }
+
+      function stepPawnTo(targetPos) {
+        const d = State.stageData;
+        if (!d) return;
+        if (d.pos < targetPos) {
+          d.pos++;
+          SoundFX.hop();
+          renderStage4();
+          regTimer(setTimeout(() => stepPawnTo(targetPos), 300));
+        } else {
+          d.moving = false;
+          renderStage4();
+          regTimer(setTimeout(() => triggerMonopolyTile(d.pos), 220));
+        }
+      }
+
+      function triggerMonopolyTile(pos) {
+        const d = State.stageData;
+        const world = BOOKLET_DATA[State.worldId];
+        const tile = BOARD_TYPES[pos];
+
+        if (tile.type === "pipe") {
+          SoundFX.pipe();
+          addCoins(30);
+          const nextPos = Math.min(15, pos + 2);
+          d.feedback = { text: "🚀 踩中彩虹水管！獎勵 +30 金幣並向前傳送 2 格！", color: "c-green" };
+          SpeechManager.speak("嘩！踩中彩虹水管，前進兩格！");
+          d.moving = true;
+          renderStage4();
+          regTimer(setTimeout(() => stepPawnTo(nextPos), 650));
+          return;
+        }
+
+        if (tile.type === "coin") {
+          SoundFX.coin();
+          addCoins(40);
+          d.tasksDone++;
+          d.tasksRight++;
+          const sampleSentence = world.sentences[Math.floor(Math.random() * world.sentences.length)];
+          openTileModal({
+            title: "🪙 幸運金幣格！送你 +40 金幣！",
+            badgeColor: "c-cyan",
+            bodyHtml: `
+              <div class="sentence-row-card c-yellow">
+                <span>🌟 本篇好句分享：${escHtml(sampleSentence)}</span>
+                <button class="toy-btn c-blue" id="m4-speak-lucky" type="button">🔊 朗讀</button>
+              </div>
+              <button class="toy-btn c-green" id="m4-close-lucky" type="button">🎉 太棒了，繼續擲骰仔！</button>
+            `,
+            onBind: () => {
+              SpeechManager.speak(sampleSentence);
+              document.getElementById("m4-speak-lucky").onclick = () => SpeechManager.speak(sampleSentence, true);
+              document.getElementById("m4-close-lucky").onclick = () => {
+                SoundFX.hop();
+                closeModal();
+                d.feedback = { text: "已領取 +40 幸運金幣！再擲一次骰仔繼續前進！", color: "c-cyan" };
+                renderStage4();
+              };
+            }
+          });
+          return;
+        }
+
+        if (tile.type === "classify" || tile.type === "colloc" || tile.type === "fire") {
+          const poolKey = tile.type === "classify" ? "classify" : tile.type === "colloc" ? "collocation" : "oddOneOut";
+          const pool = world.monopolyPool[poolKey];
+          const q = pool[Math.floor(Math.random() * pool.length)];
+          const opts = shuffle(q.opts);
+          const titleMap = {
+            classify: "❓ 認詞問號大考驗",
+            colloc: "⭐ 搭配星光挑戰",
+            fire: "🔥 辨詞火球挑戰"
+          };
+          const colorMap = { classify: "c-yellow", colloc: "c-purple", fire: "c-red" };
+
+          openTileModal({
+            title: titleMap[tile.type],
+            badgeColor: colorMap[tile.type],
+            bodyHtml: `
+              <div style="font-size:20px;font-weight:900;color:#1A103D;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <span>${escHtml(q.q)}</span>
+                <button class="speak-mini-btn" id="m4-speak-q" type="button">🔊</button>
+              </div>
+              <div id="m4-quiz-fb" style="font-size:15px;font-weight:800;color:#31255A;">請點選正確答案（答對得 +35 金幣）：</div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+                ${opts.map((o, i) => `
+                  <button class="toy-btn ${RAINBOW_CLASSES[i % RAINBOW_CLASSES.length]} m4-opt-btn" data-opt="${escHtml(o)}" type="button" style="font-size:18px;padding:14px;">
+                    ${escHtml(o)}
+                  </button>
+                `).join("")}
+              </div>
+            `,
+            onBind: () => {
+              SpeechManager.speak(q.q);
+              document.getElementById("m4-speak-q").onclick = () => SpeechManager.speak(q.q, true);
+              document.querySelectorAll(".m4-opt-btn").forEach((btn) => {
+                btn.onclick = () => {
+                  const chosen = btn.dataset.opt;
+                  const fb = document.getElementById("m4-quiz-fb");
+                  if (chosen === q.ans) {
+                    SoundFX.correct();
+                    regTimer(setTimeout(() => SoundFX.coin(), 130));
+                    addCoins(35);
+                    d.tasksDone++;
+                    d.tasksRight++;
+                    fb.innerHTML = `<span style="color:#008A3E;">✅ 答對了！${q.tip ? escHtml(q.tip) : "真聰明！"} (+35 金幣)</span>`;
+                    regTimer(setTimeout(() => {
+                      closeModal();
+                      d.feedback = { text: `答對「${q.ans}」！獲得 +35 金幣，繼續擲骰仔吧！`, color: "c-green" };
+                      renderStage4();
+                    }, 950));
+                  } else {
+                    SoundFX.wrong();
+                    fb.innerHTML = `<span style="color:#D61F3E;">❌ 「${escHtml(chosen)}」不對喔，再想一想！</span>`;
+                  }
+                };
+              });
+            }
+          });
+          return;
+        }
+
+        if (tile.type === "write" || tile.type === "castle") {
+          const isCastle = tile.type === "castle";
+          const targetWord = world.monopolyPool.makeWords[Math.floor(Math.random() * world.monopolyPool.makeWords.length)];
+          const bankChips = world.monopolyPool.wordBank;
+          let builtText = "";
+
+          openTileModal({
+            title: isCastle ? "🏰 終點城堡 Boss 造句大挑戰！" : "✍️ 造句任務格！",
+            badgeColor: "c-rainbow",
+            bodyHtml: `
+              <div class="sentence-row-card c-yellow">
+                <span>🎯 請用必用詞語「<b style="color:#D61F3E;font-size:20px;">${escHtml(targetWord)}</b>」造一個完整句子！</span>
+                <button class="speak-mini-btn" id="m4-speak-target" type="button">🔊</button>
+              </div>
+              <div style="font-size:14px;font-weight:800;color:#31255A;">
+                模式一：點選下方彩虹積木輕鬆組句　｜　模式二：直接在輸入框打字創作！
+              </div>
+              <div class="vocab-pills-wrap">
+                <button class="toy-btn c-red m4-bank-chip" data-w="${escHtml(targetWord)}" type="button">★ ${escHtml(targetWord)}</button>
+                ${bankChips.map((w, i) => `
+                  <button class="toy-btn ${RAINBOW_CLASSES[(i + 1) % RAINBOW_CLASSES.length]} m4-bank-chip" data-w="${escHtml(w)}" type="button">${escHtml(w)}</button>
+                `).join("")}
+              </div>
+              <textarea id="m4-write-box" class="writer-textarea" placeholder="點擊上方積木拼句，或自己寫一句包含「${escHtml(targetWord)}」的句子..."></textarea>
+              <div id="m4-write-fb" style="font-size:14px;font-weight:800;color:#31255A;"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button class="toy-btn c-blue" id="m4-write-speak" type="button">🔊 聽我造的句</button>
+                <button class="toy-btn c-orange" id="m4-write-clear" type="button">🔄 清空重寫</button>
+                <button class="toy-btn c-green" id="m4-write-submit" type="button">⭐ 提交完成 (+${isCastle ? 80 : 60} 金幣)</button>
+              </div>
+            `,
+            onBind: () => {
+              SpeechManager.speak(`請用「${targetWord}」造一個句子！`);
+              const box = document.getElementById("m4-write-box");
+              const fb = document.getElementById("m4-write-fb");
+
+              document.getElementById("m4-speak-target").onclick = () => SpeechManager.speak(targetWord, true);
+              document.querySelectorAll(".m4-bank-chip").forEach((chip) => {
+                chip.onclick = () => {
+                  SoundFX.hop();
+                  builtText = box.value + chip.dataset.w;
+                  box.value = builtText;
+                  SpeechManager.speak(chip.dataset.w);
+                };
+              });
+              document.getElementById("m4-write-clear").onclick = () => {
+                SoundFX.hop();
+                box.value = "";
+              };
+              document.getElementById("m4-write-speak").onclick = () => {
+                if (box.value.trim()) SpeechManager.speak(box.value.trim(), true);
+              };
+              document.getElementById("m4-write-submit").onclick = () => {
+                const txt = box.value.trim();
+                if (txt.length < 5) {
+                  SoundFX.wrong();
+                  fb.innerHTML = `<span style="color:#D61F3E;">請再多寫幾個字，讓句子更完整喔！</span>`;
+                  return;
+                }
+                if (!txt.includes(targetWord) && txt.length < 8) {
+                  SoundFX.wrong();
+                  fb.innerHTML = `<span style="color:#D61F3E;">試著把必用詞「${escHtml(targetWord)}」放進句子裏吧！</span>`;
+                  return;
+                }
+                SoundFX.victory();
+                const bonus = isCastle ? 80 : 60;
+                if (!isCastle) addCoins(bonus);
+                d.tasksDone++;
+                d.tasksRight++;
+                saveSentenceToPortfolio(State.worldId, txt, isCastle ? "大富翁終點城堡" : "大富翁造句格");
+                SpeechManager.speak(txt, true);
+                closeModal();
+
+                if (isCastle) {
+                  const stars = d.tasksRight >= 3 ? 3 : d.tasksRight >= 2 ? 2 : 1;
+                  showVictoryModal(
+                    4,
+                    stars,
+                    `🏰 恭喜抵達終點城堡！你在大富翁之旅完成 ${d.tasksDone} 項挑戰，創作句子已收錄到「🏆 我的作品集」！`,
+                    bonus
+                  );
+                } else {
+                  d.feedback = { text: `✍️ 造句「${txt}」已收藏到作品集！(+60 金幣)`, color: "c-green" };
+                  renderStage4();
+                }
+              };
+            }
+          });
+        }
+      }
+
+      /* =========================================================================
+       * 12. MODALS: VICTORY, TILE POPUP, VOCABULARY TREASURY, PORTFOLIO
+       * ========================================================================= */
+      function closeModal() {
+        const root = document.getElementById("modal-root");
+        if (root) root.innerHTML = "";
+      }
+
+      function openTileModal({ title, badgeColor, bodyHtml, onBind }) {
+        const root = document.getElementById("modal-root");
+        root.innerHTML = `
+          <div class="modal-backdrop">
+            <div class="modal-card">
+              <div class="modal-header">
+                <span class="stat-badge ${badgeColor}" style="font-size:18px;">${escHtml(title)}</span>
+              </div>
+              ${bodyHtml}
+            </div>
+          </div>
+        `;
+        if (onBind) onBind();
+      }
+
+      function showVictoryModal(stageNum, starsEarned, message, bonusCoins) {
+        recordStageStars(State.worldId, stageNum, starsEarned);
+        addCoins(bonusCoins);
+        SoundFX.victory();
+        triggerFireworks();
+
+        const world = BOOKLET_DATA[State.worldId];
+        const nextStageNum = stageNum < 4 ? stageNum + 1 : null;
+        const root = document.getElementById("modal-root");
+        root.innerHTML = `
+          <div class="modal-backdrop">
+            <div class="modal-card" style="text-align:center;">
+              <div style="display:flex;justify-content:center;">${heroSVG()}</div>
+              <h2 style="margin:0;font-size:28px;font-weight:900;color:#1A103D;">🎉 過關成功！</h2>
+              <div style="font-size:40px;letter-spacing:6px;color:#FFB800;text-shadow:0 3px 0 #A85B00;">
+                ${"★".repeat(starsEarned)}${"☆".repeat(3 - starsEarned)}
+              </div>
+              <div class="sentence-row-card c-yellow" style="justify-content:center;">
+                <span>${escHtml(message)}</span>
+              </div>
+              <div style="font-size:18px;font-weight:900;color:#FF2A5F;">
+                🎁 過關獎勵：+${bonusCoins} 🪙 金幣！
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px;">
+                <button class="toy-btn c-blue" id="vic-replay" type="button">🔄 再玩一次</button>
+                ${nextStageNum ? `<button class="toy-btn c-green" id="vic-next" type="button">➡️ 挑戰第 ${nextStageNum} 關</button>` : ""}
+                <button class="toy-btn c-purple" id="vic-home" type="button">🏠 返回樂園地圖</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("vic-replay").onclick = () => startStage(State.worldId, stageNum);
+        const nextBtn = document.getElementById("vic-next");
+        if (nextBtn) nextBtn.onclick = () => startStage(State.worldId, nextStageNum);
+        document.getElementById("vic-home").onclick = goHome;
+      }
+
+      function openVocabModal(activeWorldId) {
+        const w = BOOKLET_DATA[activeWorldId];
+        const tabs = ["story", "people", "things"].map((wid) => `
+          <button class="toy-btn ${wid === activeWorldId ? "c-yellow" : "c-blue"} vm-tab" data-wid="${wid}" type="button">
+            ${BOOKLET_DATA[wid].title}
+          </button>
+        `).join("");
+
+        const catsHtml = w.categories.map((cat) => `
+          <div class="vocab-section-box ${cat.chipClass}">
+            <div style="font-size:18px;font-weight:900;">${cat.icon} ${escHtml(cat.name)}</div>
+            ${cat.groups.map((grp) => `
+              <div style="background:rgba(255,255,255,0.22);border-radius:14px;padding:8px;">
+                <div style="font-size:13px;font-weight:900;margin-bottom:6px;">▸ ${escHtml(grp.sub)}</div>
+                <div class="vocab-pills-wrap">
+                  ${grp.words.map((word, wi) => `
+                    <button class="vocab-chip ${RAINBOW_CLASSES[wi % RAINBOW_CLASSES.length]} vm-speak" data-text="${escHtml(word)}" type="button">
+                      ${escHtml(word)} 🔊
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
+
+        const sentencesHtml = w.sentences.map((s, si) => `
+          <div class="sentence-row-card ${RAINBOW_CLASSES[si % RAINBOW_CLASSES.length]}">
+            <span>${si + 1}. ${escHtml(s)}</span>
+            <button class="speak-mini-btn vm-speak" data-text="${escHtml(s)}" type="button">🔊</button>
+          </div>
+        `).join("");
+
+        const root = document.getElementById("modal-root");
+        root.innerHTML = `
+          <div class="modal-backdrop" id="vm-backdrop">
+            <div class="modal-card">
+              <div class="modal-header">
+                <h2 style="margin:0;font-size:22px;font-weight:900;color:#1A103D;">📖 有聲字詞寶典（點擊任何詞語或例句立即朗讀）</h2>
+                <button class="toy-btn c-red" id="vm-close" type="button">✖ 關閉</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">${tabs}</div>
+              ${catsHtml}
+              <div class="vocab-section-box c-rainbow">
+                <div style="font-size:18px;font-weight:900;">💎 示範好句庫（共 ${w.sentences.length} 句）</div>
+                ${sentencesHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("vm-close").onclick = closeModal;
+        document.getElementById("vm-backdrop").onclick = (e) => {
+          if (e.target.id === "vm-backdrop") closeModal();
+        };
+        root.querySelectorAll(".vm-tab").forEach((btn) => {
+          btn.onclick = () => {
+            SoundFX.hop();
+            openVocabModal(btn.dataset.wid);
+          };
+        });
+        root.querySelectorAll(".vm-speak").forEach((btn) => {
+          btn.onclick = () => {
+            SoundFX.hop();
+            SpeechManager.speak(btn.dataset.text, true);
+          };
+        });
+      }
+
+      function openPortfolioModal() {
+        const root = document.getElementById("modal-root");
+        const itemsHtml = State.portfolio.length
+          ? State.portfolio.map((item, idx) => `
+              <div class="sentence-row-card ${RAINBOW_CLASSES[idx % RAINBOW_CLASSES.length]}">
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:12px;opacity:0.9;">${escHtml(item.worldTitle)} · ${escHtml(item.source)} · ${escHtml(item.time)}</div>
+                  <div style="font-size:17px;margin-top:2px;">${escHtml(item.text)}</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                  <button class="speak-mini-btn pm-speak" data-text="${escHtml(item.text)}" type="button">🔊</button>
+                  <button class="speak-mini-btn pm-del" data-id="${escHtml(item.id)}" type="button" title="刪除">🗑️</button>
+                </div>
+              </div>
+            `).join("")
+          : `<div class="sentence-row-card c-yellow" style="justify-content:center;">尚未有造句作品喔！去「第 3 關 超級造句工坊」或「第 4 關 大富翁造句格」寫下第一句吧！</div>`;
+
+        root.innerHTML = `
+          <div class="modal-backdrop" id="pm-backdrop">
+            <div class="modal-card">
+              <div class="modal-header">
+                <h2 style="margin:0;font-size:22px;font-weight:900;color:#1A103D;">🏆 小作家作品集（共 ${State.portfolio.length} 句）</h2>
+                <div style="display:flex;gap:8px;">
+                  ${State.portfolio.length ? `<button class="toy-btn c-orange" id="pm-clear" type="button">🧹 清空</button>` : ""}
+                  <button class="toy-btn c-red" id="pm-close" type="button">✖ 關閉</button>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${itemsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("pm-close").onclick = closeModal;
+        document.getElementById("pm-backdrop").onclick = (e) => {
+          if (e.target.id === "pm-backdrop") closeModal();
+        };
+        const clearBtn = document.getElementById("pm-clear");
+        if (clearBtn) {
+          clearBtn.onclick = () => {
+            State.portfolio = [];
+            Store.save();
+            updateHud();
+            openPortfolioModal();
+          };
+        }
+        root.querySelectorAll(".pm-speak").forEach((btn) => {
+          btn.onclick = () => SpeechManager.speak(btn.dataset.text, true);
+        });
+        root.querySelectorAll(".pm-del").forEach((btn) => {
+          btn.onclick = () => {
+            State.portfolio = State.portfolio.filter((p) => p.id !== btn.dataset.id);
+            Store.save();
+            updateHud();
+            openPortfolioModal();
+          };
+        });
+      }
+
+      /* =========================================================================
+       * 13. KEYBOARD SHORTCUTS (Stage 2 keys 1-4) & APP ENTRY
+       * ========================================================================= */
+      window.addEventListener("keydown", (e) => {
+        if (State.view === "stage2" && ["1", "2", "3", "4"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const btn = document.querySelector(`.q-block-btn[data-idx="${idx}"]`);
+          if (btn && !btn.disabled) btn.click();
+        }
+      });
+
+      function renderApp() {
+        updateHud();
+        if (State.view === "home") renderHome();
+        else if (State.view === "stage1") renderStage1();
+        else if (State.view === "stage2") renderStage2();
+        else if (State.view === "stage3") renderStage3();
+        else if (State.view === "stage4") renderStage4();
+      }
+
+      SpeechManager.init();
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
