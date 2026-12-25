@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="彩虹王國字詞樂園｜小學低年級中文寫作字詞互動遊戲（記事篇・寫人篇・寫物篇），支援廣東話與普通話朗讀切換" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#27B2FF" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2327B2FF'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%23FF3355' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M18 42a14 14 0 0 1 28 0' fill='none' stroke='%23FFD900' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M24 42a8 8 0 0 1 16 0' fill='none' stroke='%2300D26A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <title>🌈 彩虹王國字詞樂園｜記事篇・寫人篇・寫物篇</title>
   <style>
     *, *::before, *::after {
@@ -13,7 +19,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans CNS", "Heiti TC", sans-serif;
+      font-family: "PingFang HK", "PingFang TC", "PingFang SC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Microsoft YaHei", "Hiragino Sans CNS", "Heiti TC", sans-serif;
       background: #1DA1F2;
       color: #1A103D;
       overflow-x: hidden;
@@ -2124,21 +2130,21 @@
           if (mode === "cantonese") {
             return (
               this.voices.find((v) => /^zh[-_]HK|^yue/i.test(v.lang)) ||
-              this.voices.find((v) => /Cantonese|粵|Sinji|HiuGaai|HiuMaan|WanLung/i.test(v.name)) ||
+              this.voices.find((v) => /Cantonese|粵|粤|Sinji|HiuGaai|HiuMaan|WanLung/i.test(v.name)) ||
               null
             );
           }
           return (
             this.voices.find((v) => /^zh[-_]TW|^cmn[-_]Hant/i.test(v.lang)) ||
             this.voices.find((v) => /^zh[-_]CN|^cmn/i.test(v.lang)) ||
-            this.voices.find((v) => /Mandarin|國語|普通話|Meijia|Tingting|Xiaoxiao|HsiaoChen/i.test(v.name)) ||
+            this.voices.find((v) => /Mandarin|國語|普通話|普通话|Meijia|Tingting|Ting-Ting|Xiaoxiao|HsiaoChen|Yunjian|Yunxi/i.test(v.name)) ||
             null
           );
         },
         speak(text, force = false) {
           if (!text) return;
           if (!force && !State.autoSpeak) return;
-          if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+          if (typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
           try {
             window.speechSynthesis.cancel();
             const utter = new SpeechSynthesisUtterance(String(text));
@@ -2147,7 +2153,7 @@
               utter.voice = voice;
               utter.lang = voice.lang;
             } else {
-              utter.lang = State.langMode === "cantonese" ? "zh-HK" : "zh-TW";
+              utter.lang = State.langMode === "cantonese" ? "zh-HK" : "zh-CN";
             }
             utter.rate = 0.88;
             utter.pitch = State.langMode === "cantonese" ? 1.06 : 1.05;
